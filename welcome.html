@@ -235,6 +235,9 @@ body {
 }
 
 
+/* ---- دکمه‌ی «کاظمیون مدیا» زیر «ورود به سایت» (همان قرص) ---- */
+.azione{display:grid;justify-items:center;gap:14px}
+
 /* ---- نسخه‌ی فارسی ---- */
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -415,6 +418,11 @@ body{font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;background:var(--notte)
       <div class="azione" data-entra>
         <a class="pillola" href="index.html">
           <span class="pillola__scritta" data-testo="ورود به سایت">ورود به سایت</span>
+          <svg class="pillola__freccia" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.8 13.2 8 9 12.2" /></svg>
+        </a>
+        <!-- سایت جدای مداحی و موسیقی؛ اگر نام ریپو یا دامنه عوض شد فقط همین href را اصلاح کنید -->
+        <a class="pillola" id="media-link" href="../Kazemiyoon-Media/">
+          <span class="pillola__scritta" data-testo="کاظمیون مدیا" data-i18n="media">کاظمیون مدیا</span>
           <svg class="pillola__freccia" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.8 13.2 8 9 12.2" /></svg>
         </a>
       </div>
@@ -884,9 +892,9 @@ addEventListener('pageshow', (e) => {
 
 /* زبان و صدا */
 const ENT = {
-  fa: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحیم', title: 'به هیئت کاظمیون خوش آمدید.', btn: 'ورود به سایت', settings: 'تنظیمات', open: 'باز کردن', close: 'بستن', lang: 'زبان', sound: 'صدا', ldLabel: 'لودر ورود', ldLite: 'سبک (پیشنهادی)', ldFull: 'کامل', wTitle: 'هشدار: حالت کامل سنگین است', w1: 'ممکن است گوشی شما کند و لگ‌دار شود.', w2: 'مصرف باتری و گرمای گوشی بیشتر می‌شود.', w3: 'روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.', w4: 'ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.', w5: 'اگر مشکلی دیدید، دوباره به حالت سبک برگردید.', wOk: 'متوجه شدم، فعال کن', wNo: 'انصراف' },
-  ar: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحيم', title: 'أهلاً بكم في هيئة الكاظميين.', btn: 'الدخول إلى الموقع', settings: 'الإعدادات', open: 'فتح', close: 'إغلاق', lang: 'اللغة', sound: 'الصوت', ldLabel: 'لودر الدخول', ldLite: 'خفيف (موصى به)', ldFull: 'كامل', wTitle: 'تحذير: الوضع الكامل ثقيل', w1: 'قد يصبح هاتفك بطيئًا ومتقطعًا.', w2: 'يزداد استهلاك البطارية وحرارة الجهاز.', w3: 'على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.', w4: 'قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.', w5: 'إذا واجهت مشكلة فارجع إلى الوضع الخفيف.', wOk: 'فهمت، فعّله', wNo: 'إلغاء' },
-  en: { dir: 'ltr', eyebrow: 'بسم الله الرحمن الرحيم', title: 'Welcome to Heyat Kazemiyoon.', btn: 'Enter the site', settings: 'Settings', open: 'Open', close: 'Close', lang: 'Language', sound: 'Sound', ldLabel: 'Entry loader', ldLite: 'Light (recommended)', ldFull: 'Full', wTitle: 'Warning: Full mode is heavy', w1: 'Your phone may become slow and laggy.', w2: 'Battery use and heat will increase.', w3: 'On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.', w4: 'Display errors may appear, or the browser may close the page.', w5: 'If you notice problems, switch back to Light mode.', wOk: 'I understand, enable it', wNo: 'Cancel' }
+  fa: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحیم', title: 'به هیئت کاظمیون خوش آمدید.', btn: 'ورود به سایت', media: 'کاظمیون مدیا', settings: 'تنظیمات', open: 'باز کردن', close: 'بستن', lang: 'زبان', sound: 'صدا', ldLabel: 'لودر ورود', ldLite: 'سبک (پیشنهادی)', ldFull: 'کامل', wTitle: 'هشدار: حالت کامل سنگین است', w1: 'ممکن است گوشی شما کند و لگ‌دار شود.', w2: 'مصرف باتری و گرمای گوشی بیشتر می‌شود.', w3: 'روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.', w4: 'ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.', w5: 'اگر مشکلی دیدید، دوباره به حالت سبک برگردید.', wOk: 'متوجه شدم، فعال کن', wNo: 'انصراف' },
+  ar: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحيم', title: 'أهلاً بكم في هيئة الكاظميين.', btn: 'الدخول إلى الموقع', media: 'كاظميون ميديا', settings: 'الإعدادات', open: 'فتح', close: 'إغلاق', lang: 'اللغة', sound: 'الصوت', ldLabel: 'لودر الدخول', ldLite: 'خفيف (موصى به)', ldFull: 'كامل', wTitle: 'تحذير: الوضع الكامل ثقيل', w1: 'قد يصبح هاتفك بطيئًا ومتقطعًا.', w2: 'يزداد استهلاك البطارية وحرارة الجهاز.', w3: 'على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.', w4: 'قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.', w5: 'إذا واجهت مشكلة فارجع إلى الوضع الخفيف.', wOk: 'فهمت، فعّله', wNo: 'إلغاء' },
+  en: { dir: 'ltr', eyebrow: 'بسم الله الرحمن الرحيم', title: 'Welcome to Heyat Kazemiyoon.', btn: 'Enter the site', media: 'Kazemiyoon Media', settings: 'Settings', open: 'Open', close: 'Close', lang: 'Language', sound: 'Sound', ldLabel: 'Entry loader', ldLite: 'Light (recommended)', ldFull: 'Full', wTitle: 'Warning: Full mode is heavy', w1: 'Your phone may become slow and laggy.', w2: 'Battery use and heat will increase.', w3: 'On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.', w4: 'Display errors may appear, or the browser may close the page.', w5: 'If you notice problems, switch back to Light mode.', wOk: 'I understand, enable it', wNo: 'Cancel' }
 };
 const entGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const entSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -928,6 +936,7 @@ function entSetLang(l, replay) {
   bt.textContent = t.btn;
   bt.setAttribute('data-testo', t.btn);
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t[n.dataset.i18n]; });
+  const mt = document.querySelector('#media-link .pillola__scritta'); if (mt) mt.setAttribute('data-testo', t.media);
   document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t[n.dataset.i18nAria]); });
   document.querySelectorAll('.ent-langs button').forEach((b) => { b.setAttribute('aria-checked', String(b.dataset.lang === l)); });
   if (entIsOpen()) requestAnimationFrame(() => entPanel(true));
