@@ -28,7 +28,7 @@
   var ntTok = 0;
   function swapNavTheme(name){
     var nv = document.getElementById('gnav'), tok = ++ntTok;
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low';
     if(!nv || !nv.animate || calm){ root.setAttribute('data-nt', name); return; }
     var from = parseFloat(getComputedStyle(nv).opacity); if(!(from > 0)) from = 1;
     nv.getAnimations().forEach(function(a){ a.cancel(); });
@@ -271,7 +271,7 @@
       if(fan !== f) return;
       f.classList.add('open');
       document.documentElement.classList.add('gfan-on');
-      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low';
       if(f.animate && !calm){
         [].forEach.call(f.querySelectorAll('.fw'), function(a, i){
           var tx = a.style.getPropertyValue('--tx'), ty = a.style.getPropertyValue('--ty');

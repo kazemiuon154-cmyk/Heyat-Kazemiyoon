@@ -14,6 +14,34 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
 
+<script>
+/* عملکرد گوشی: ضعیف / متوسط / قوی (پیش‌فرض متوسط؛ فقط با تأیید کاربر عوض و برای همیشه ذخیره می‌شود) */
+(function(){
+  var KEY='kzm-perf', LV=['low','mid','high'], root=document.documentElement, t=0, on=false;
+  function rd(){ try{ var v=localStorage.getItem(KEY); return LV.indexOf(v)>-1?v:'mid'; }catch(e){ return 'mid'; } }
+  var now=rd();
+  var st=document.createElement('style'); st.id='kzm-perf-css'; st.textContent="/* kzm-perf: ضعیف / متوسط / قوی (data-perf روی <html>) */\n/* لودر بسته‌شده دیگر انیمیشن بی‌پایانش را اجرا نمی‌کند (روی همه‌ی سطح‌ها) */\n.loader.hide, .loader.hide *, .loader.hide *::before, .loader.hide *::after { animation:none !important; }\nhtml[data-perf=\"mid\"] .embers .ember-spark:nth-child(n+8) { display:none !important; }\nhtml[data-perf=\"high\"] .ember-spark { box-shadow:0 0 6px 1px rgba(255,203,61,.4); }\nhtml[data-perf=\"low\"] *, html[data-perf=\"low\"] *::before, html[data-perf=\"low\"] *::after {\n  animation-duration:.001s !important; animation-delay:0s !important; animation-iteration-count:1 !important;\n  transition-duration:.001s !important; transition-delay:0s !important; scroll-behavior:auto !important;\n  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }\nhtml[data-perf=\"low\"] .embers, html[data-perf=\"low\"] .noise { display:none !important; }\n"; (document.head||root).appendChild(st);
+  root.setAttribute('data-perf',now);
+  var held=[];
+  function inf(a){ try{ return a.playState==='running' && a.effect && a.effect.getTiming().iterations===Infinity; }catch(e){ return false; } }
+  function begin(){ on=true; try{ held=document.getAnimations().filter(inf); held.forEach(function(a){ try{a.pause();}catch(e){} }); }catch(e){ held=[]; } }
+  function end(){ on=false; var h=held; held=[]; h.forEach(function(a){ try{ if(a.playState==='paused') a.play(); }catch(e){} }); }
+  window.addEventListener('scroll',function(){
+    if(now!=='mid') return;
+    if(!on) begin();
+    clearTimeout(t); t=setTimeout(end,160);
+  },{passive:true,capture:true});
+  window.KZM_PERF={
+    key:KEY, read:rd, level:function(){ return now; },
+    apply:function(l){
+      if(LV.indexOf(l)<0) l='mid'; now=l; root.setAttribute('data-perf',l);
+      if(l!=='mid'){ clearTimeout(t); if(on) end(); }
+      try{ window.dispatchEvent(new CustomEvent('kzm-perf',{detail:{level:l}})); }catch(e){}
+    }
+  };
+  window.addEventListener('storage',function(e){ if(e.key===null||e.key===KEY) window.KZM_PERF.apply(rd()); });
+})();
+</script>
 <script src="lunar-data.js"></script>
 <title>ورود به سایت | هیئت کاظمیون، مسجد قائم و سایر</title>
 <meta name="description" content="ورود به سایت — هیئت کاظمیون خرم‌آباد، مسجد قائم (عج) و سایر بخش‌ها">
@@ -2744,6 +2772,46 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
 .ix-ms *{ animation:none !important; }
 .ix-lb.ix-solo{ flex:1; text-align:center; }
 </style>
+<style id="kzm-perf-ui">
+.lg-tabs{ grid-template-columns:repeat(8, minmax(0,1fr)); }
+.lg-pill{ width:calc((100% - 8px) / 8); }
+.lg-tab{ font-size:9px; letter-spacing:-.15px; }
+.lg-tab[data-tab="perf"]{ --tc:250,204,21; }
+.lg-pfs{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:9px; }
+.lg-pf{
+  appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; position:relative;
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 4px 11px; border:0; border-radius:20px;
+  color:rgba(255,255,255,.86); background:rgba(255,255,255,.07);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; text-align:center;
+}
+.lg-pf:active{ transform:scale(.96); }
+.lg-pf .pf-ic{ width:30px; height:30px; }
+.lg-pf .n{ font-size:12px; font-weight:800; line-height:1.3; }
+.lg-pf small{ font-size:9.5px; line-height:1.5; opacity:.75; padding:0 2px; }
+.lg-pf[aria-checked="true"]{
+  color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.12));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7), inset 0 1px 1px rgba(255,255,255,.8), 0 8px 18px -10px rgba(0,0,0,.7);
+}
+.lg-pf:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.lg-pfhint{ margin:12px 2px 0; font-size:11.5px; line-height:1.9; color:rgba(255,255,255,.62); }
+html[data-mode="light"] .lg-pf{ color:#243329; background:rgba(0,0,0,.05); box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); }
+html[data-mode="light"] .lg-pf[aria-checked="true"]{ color:#10241a; background:rgba(255,255,255,.7); box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.45), 0 8px 18px -10px rgba(0,0,0,.4); }
+html[data-mode="light"] .lg-pfhint{ color:rgba(16,36,26,.7); }
+.kzm-warn{ position:fixed; inset:0; z-index:100000; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.74); }
+.kzm-warn[hidden]{ display:none; }
+.kzm-warn__box{ width:min(420px,100%); max-height:88vh; overflow:auto; display:grid; gap:12px; padding:18px; border:1px solid #e5484d; border-radius:16px; background:#121310; color:#efe9dd; box-shadow:0 0 0 3px rgba(229,72,77,.18); text-align:start; font-family:inherit; }
+.kzm-warn__t{ margin:0; font-weight:700; font-size:16px; line-height:1.6; color:#ff6b6f; }
+.kzm-warn ul{ margin:0; padding-inline-start:20px; display:grid; gap:8px; font-size:13px; line-height:1.8; color:#9a9384; }
+.kzm-warn__act{ display:flex; gap:8px; margin-top:4px; }
+.kzm-warn__act button{ flex:1; font:inherit; font-size:13px; font-weight:600; border-radius:999px; padding:10px 8px; cursor:pointer; }
+.kzm-warn__no{ background:#efe9dd; color:#121310; border:1px solid #efe9dd; }
+.kzm-warn__ok{ background:none; color:#ff6b6f; border:1px solid #e5484d; }
+html[data-perf="low"] .kzm-menu.lg-panel{ background:linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.03)), rgba(6,16,11,.95) !important; }
+html[data-perf="low"][data-mode="light"] .kzm-menu.lg-panel{ background:rgba(246,241,227,.97) !important; }
+html[data-perf="low"] .lg-blob, html[data-perf="low"] .lg-spot{ display:none !important; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gSky" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient><linearGradient id="gTeal" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient><linearGradient id="gViolet" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#d8b4fe"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="gSun" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient><linearGradient id="gMint" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#10b981"/></linearGradient><linearGradient id="gCoral" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fed7aa"/><stop offset="1" stop-color="#ef4444"/></linearGradient><linearGradient id="gRose" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs></svg>
@@ -2756,6 +2824,16 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
 
 <div class="embers" id="embers" aria-hidden="true"></div>
 
+<div class="kzm-warn" id="kzm-pw" role="alertdialog" aria-modal="true" aria-labelledby="kzm-pw-t" hidden>
+  <div class="kzm-warn__box">
+    <p class="kzm-warn__t" id="kzm-pw-t"><span aria-hidden="true">⚠️ </span><span id="kzm-pw-tt"></span></p>
+    <ul id="kzm-pw-list"></ul>
+    <div class="kzm-warn__act">
+      <button type="button" class="kzm-warn__no" id="kzm-pw-no" data-i18n="pwNo">انصراف</button>
+      <button type="button" class="kzm-warn__ok" id="kzm-pw-ok" data-i18n="pwOk">متوجه شدم، فعال کن</button>
+    </div>
+  </div>
+</div>
 <!-- ===== منوی تنظیمات ===== -->
 <button type="button" class="kzm-menu-btn" id="kzm-menu-btn" aria-label="منو و تنظیمات" data-i18n-aria="mOpen" aria-haspopup="dialog" aria-expanded="false">
   <span class="kzm-menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
@@ -2782,6 +2860,7 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
       <button type="button" class="lg-tab" role="tab" id="lg-tab-island" data-tab="island" aria-controls="lg-sec-island" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><circle cx="8" cy="12" r="1.3"/><path d="M12 12h5"/></svg><span data-isl-t="tab">کپسول</span></button>
       <button type="button" class="lg-tab" role="tab" id="lg-tab-size" data-tab="size" aria-controls="lg-sec-size" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18l4.5-11 4.5 11M5.2 14h5.6M14.5 18l3-7 3 7M15.7 15.5h3.6"/></svg><span data-i18n="mSize">اندازه متن</span></button>
       <button type="button" class="lg-tab" role="tab" id="lg-tab-sound" data-tab="sound" aria-controls="lg-sec-sound" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12"/></svg><span data-i18n="mSound">صدا</span></button>
+      <button type="button" class="lg-tab" role="tab" id="lg-tab-perf" data-tab="perf" aria-controls="lg-sec-perf" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a8 8 0 1 1 14 0"/><path d="M12 14l3.6-4.2"/><circle cx="12" cy="15" r="1.3"/></svg><span data-i18n="mPerf">عملکرد</span></button>
       <button type="button" class="lg-tab" role="tab" id="lg-tab-help" data-tab="help" aria-controls="lg-sec-help" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.7 2.7 0 1 1 3.8 2.5c-.7.35-1.1.7-1.1 1.5v.4"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg><span data-i18n="tHelp">راهنما</span></button>
     </div>
 
@@ -2858,6 +2937,15 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
           <span class="lg-soundtxt"><b data-i18n="mSound">صدا</b><small data-i18n="mSoundHint">صدای ملایم هنگام لمس</small></span>
           <button type="button" class="kzm-switch" id="kzm-sound" role="switch" aria-checked="false" aria-label="صدا" data-i18n-aria="mSound"><i></i></button>
         </div>
+      </section>
+
+      <!-- عملکرد گوشی -->
+      <section class="lg-sec kzm-c-perf" id="lg-sec-perf" role="tabpanel" aria-labelledby="lg-tab-perf">
+        <div class="lg-sec-head"><span class="lg-ic" aria-hidden="true"><svg style="stroke:url(#gSun)" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a8 8 0 1 1 14 0"/><path d="M12 14l3.6-4.2"/><circle cx="12" cy="15" r="1.3"/></svg></span><span class="lg-sec-title" data-i18n="pfTitle">عملکرد گوشی</span></div>
+        <div class="lg-pfs" role="radiogroup" aria-label="عملکرد گوشی" data-i18n-aria="pfTitle">
+          <button type="button" class="lg-pf" role="radio" aria-checked="false" data-pf="low"><svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="14" width="4" height="5" rx="1.6" fill="currentColor" opacity="1"/><rect x="11" y="10" width="4" height="9" rx="1.6" fill="currentColor" opacity=".28"/><rect x="18" y="6" width="4" height="13" rx="1.6" fill="currentColor" opacity=".28"/></svg><span class="n" data-i18n="pfLow">ضعیف</span><small data-i18n="pfLowD">گوشی‌های ضعیف؛ بدون انیمیشن</small></button><button type="button" class="lg-pf" role="radio" aria-checked="false" data-pf="mid"><svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="14" width="4" height="5" rx="1.6" fill="currentColor" opacity="1"/><rect x="11" y="10" width="4" height="9" rx="1.6" fill="currentColor" opacity="1"/><rect x="18" y="6" width="4" height="13" rx="1.6" fill="currentColor" opacity=".28"/></svg><span class="n" data-i18n="pfMid">متوسط</span><small data-i18n="pfMidD">پیشنهادی؛ متعادل</small></button><button type="button" class="lg-pf" role="radio" aria-checked="false" data-pf="high"><svg class="pf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="14" width="4" height="5" rx="1.6" fill="currentColor" opacity="1"/><rect x="11" y="10" width="4" height="9" rx="1.6" fill="currentColor" opacity="1"/><rect x="18" y="6" width="4" height="13" rx="1.6" fill="currentColor" opacity="1"/></svg><span class="n" data-i18n="pfHigh">قوی</span><small data-i18n="pfHighD">همه‌ی جلوه‌ها فعال</small></button>
+        </div>
+        <p class="lg-pfhint" data-i18n="pfHint">اجرا و نمایش انیمیشن‌ها را با توان گوشی‌ات هماهنگ کن. انتخاب برای همه‌ی بخش‌های سایت اعمال می‌شود و ذخیره می‌ماند.</p>
       </section>
 
       <!-- ۵) راهنما -->
@@ -3223,7 +3311,7 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
 (function(){
   /* ذرات طلایی */
   var box = document.getElementById('embers');
-  if(box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  if(box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low')){
     for(var i = 0; i < 16; i++){
       var s = document.createElement('span');
       s.className = 'ember-spark';
@@ -3335,7 +3423,7 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
         wtTitle:'تاریخ و مناسبت امروز', wzSub:'۱۰۰ بار',
         tFajr:'صبح', tSunrise:'طلوع', tDhuhr:'ظهر', tMaghrib:'مغرب',
         pwaLong:'نصب اپلیکیشن', pwaShort:'نصب', pwaAria:'نصب اپلیکیشن تحت وب هیئت کاظمیون',
-        mOpen:'منو و تنظیمات', nNav:'ناوبری اصلی', nHome:'خانه', nHeyat:'کاظمیون', nQaem:'مسجد قائم', nOther:'سایر', nSet:'تنظیمات', sOwqat:'اوقات شرعی', sZekr:'ذکر روز', sDua:'ادعیه', sCal:'تقویم', sSalavat:'صلوات‌شمار', sQuran:'قرآن ۲۴', sLive:'پخش زنده', sTour:'سه‌بعدی', sFrame:'فریم‌ساز', sNazr:'نذورات', sConvert:'تبدیل تاریخ', sFaq:'دستیار', sInstall:'نصب اپ', mClose:'بستن', mTitle:'تنظیمات', mLang:'زبان', mSize:'اندازه متن', mSizeDec:'کوچک‌تر کردن متن', mSizeInc:'بزرگ‌تر کردن متن', mSound:'صدا', mGuide:'راهنمای سایت',
+        mOpen:'منو و تنظیمات', nNav:'ناوبری اصلی', nHome:'خانه', nHeyat:'کاظمیون', nQaem:'مسجد قائم', nOther:'سایر', nSet:'تنظیمات', sOwqat:'اوقات شرعی', sZekr:'ذکر روز', sDua:'ادعیه', sCal:'تقویم', sSalavat:'صلوات‌شمار', sQuran:'قرآن ۲۴', sLive:'پخش زنده', sTour:'سه‌بعدی', sFrame:'فریم‌ساز', sNazr:'نذورات', sConvert:'تبدیل تاریخ', sFaq:'دستیار', sInstall:'نصب اپ', mClose:'بستن', mTitle:'تنظیمات', mLang:'زبان', mSize:'اندازه متن', mSizeDec:'کوچک‌تر کردن متن', mSizeInc:'بزرگ‌تر کردن متن', mSound:'صدا', mPerf:"عملکرد", pfTitle:"عملکرد گوشی", pfHint:"اجرا و نمایش انیمیشن‌ها را با توان گوشی‌ات هماهنگ کن. انتخاب برای همه‌ی بخش‌های سایت اعمال می‌شود و ذخیره می‌ماند.", pfLow:"ضعیف", pfLowD:"گوشی‌های ضعیف؛ بدون انیمیشن", pfMid:"متوسط", pfMidD:"پیشنهادی؛ متعادل", pfHigh:"قوی", pfHighD:"همه‌ی جلوه‌ها فعال", pwLowT:"هشدار: حالت ضعیف جلوه‌ها را کم می‌کند", pwLow1:"بیشتر انیمیشن‌ها و حرکت‌های تزئینی خاموش می‌شوند.", pwLow2:"ذرات، بلور شیشه‌ای و افکت‌های سنگین حذف یا ساده می‌شوند.", pwLow3:"ظاهر سایت ساده‌تر و کم‌جلوه‌تر دیده می‌شود.", pwLow4:"روانی صفحه روی گوشی‌های ضعیف بیشتر و مصرف باتری کمتر می‌شود.", pwLow5:"هر وقت خواستید، دوباره به حالت متوسط برگردید.", pwMidT:"بازگشت به حالت متوسط (پیشنهادی)", pwMid1:"تعادل بین زیبایی و روانی است و پیش‌فرض سایت همین حالت است.", pwMid2:"انیمیشن‌ها فعال‌اند، ولی هنگام اسکرول موقتاً می‌ایستند تا صفحه روان بماند.", pwMid3:"بیشتر گوشی‌ها در این حالت بدون لگ کار می‌کنند.", pwHighT:"هشدار: حالت قوی سنگین است", pwHigh1:"ممکن است گوشی شما کند و لگ‌دار شود.", pwHigh2:"مصرف باتری و گرمای گوشی بیشتر می‌شود.", pwHigh3:"روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.", pwHigh4:"ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.", pwHigh5:"اگر مشکلی دیدید، دوباره به حالت متوسط برگردید.", pwOk:"متوجه شدم، فعال کن", pwNo:"انصراف", mGuide:'راهنمای سایت',
         mTheme:'تم برنامه', tTheme:'تم', mMode:'حالت نمایش', mDay:'روز', mNight:'شب', nbLabel:'نوار پایین', nbOn:'فعال', nbOff:'غیرفعال', nbgBtn:'راهنما', nbgSetT:'درباره‌ی نوار پایین', nbgSetD:'پنج دکمه برای رفتن سریع به بخش‌ها. نگه‌داشتن انگشت روی دکمه‌ی هر بخش، میان‌بُر صفحه‌های همان بخش را باز می‌کند. روشن و خاموش‌کردنش با کلید بالای صفحه‌ی اصلی است.', nbgSetB:'راهنما', nbHint:'برای دسترسی به تنظیمات، نوار پایین باید فعال باشد', tNav:'نوار پایین', mNavTheme:'تم نوار پایین', ntNeon:'نئونی', ntBeam:'نورافکن', ntBubble:'حباب', ntLabels:'برچسب‌دار', ntMagic:'جادویی', tHelp:'راهنما', mHelp:'راهنمای استفاده', gh1t:'منوی پایین', gh1d:'با یک ضربه وارد خانه، کاظمیون، مسجد قائم، سایر یا تنظیمات می‌شوی.', gh2t:'میانبر صفحه‌ها', gh2d:'انگشتت را روی کاظمیون، مسجد قائم یا سایر نگه دار تا نیم‌دایره‌ی صفحه‌ها باز شود؛ روی گزینه ببر و رها کن.', gh3t:'امروز در یک نگاه', gh3d:'وقت بعدی نماز، مراسم بعدی، تاریخ و مناسبت و ذکر روز را در صفحه‌ی اصلی ببین.', gh4t:'نصب اپلیکیشن', gh4d:'اگر مرورگرت اجازه بدهد، دکمه‌ی «نصب» بالای صفحه ظاهر می‌شود.', mSoundHint:'صدای ملایم هنگام لمس', mCats:'دسته‌بندی تنظیمات', cEmerald:'زمردی', cRuby:'یاقوتی', cSapphire:'آبی', cAmethyst:'ارغوانی', cAmber:'کهربایی', cOnyx:'مشکی',
         today:'امروز', tomorrow:'فردا', tomorrowParen:'(فردا)', holiday:'تعطیل', noOcc:'امروز مناسبت رسمی ثبت‌شده‌ای نیست',
         nextOcc:'مناسبت بعدی: ', zekrDay:'ذکر روز ', zekrDone:'ذکر امروز کامل شد ✓', zekrToday:'امروز ', zekrOf:' از ',
@@ -3355,7 +3443,7 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
         wtTitle:'تاريخ اليوم ومناسباته', wzSub:'١٠٠ مرة',
         tFajr:'الفجر', tSunrise:'الشروق', tDhuhr:'الظهر', tMaghrib:'المغرب',
         pwaLong:'تثبيت التطبيق', pwaShort:'تثبيت', pwaAria:'تثبيت تطبيق موكب الكاظميون',
-        mOpen:'القائمة والإعدادات', nNav:'التنقل الرئيسي', nHome:'الرئيسية', nHeyat:'الكاظميون', nQaem:'مسجد القائم', nOther:'أخرى', nSet:'الإعدادات', sOwqat:'أوقات الصلاة', sZekr:'ذكر اليوم', sDua:'الأدعية', sCal:'التقويم', sSalavat:'عدّاد الصلوات', sQuran:'القرآن ٢٤', sLive:'بث مباشر', sTour:'ثلاثي الأبعاد', sFrame:'إطار الصور', sNazr:'النذور', sConvert:'محوّل التاريخ', sFaq:'المساعد', sInstall:'تثبيت التطبيق', mClose:'إغلاق', mTitle:'الإعدادات', mLang:'اللغة', mSize:'حجم النص', mSizeDec:'تصغير النص', mSizeInc:'تكبير النص', mSound:'الصوت', mGuide:'دليل الموقع',
+        mOpen:'القائمة والإعدادات', nNav:'التنقل الرئيسي', nHome:'الرئيسية', nHeyat:'الكاظميون', nQaem:'مسجد القائم', nOther:'أخرى', nSet:'الإعدادات', sOwqat:'أوقات الصلاة', sZekr:'ذكر اليوم', sDua:'الأدعية', sCal:'التقويم', sSalavat:'عدّاد الصلوات', sQuran:'القرآن ٢٤', sLive:'بث مباشر', sTour:'ثلاثي الأبعاد', sFrame:'إطار الصور', sNazr:'النذور', sConvert:'محوّل التاريخ', sFaq:'المساعد', sInstall:'تثبيت التطبيق', mClose:'إغلاق', mTitle:'الإعدادات', mLang:'اللغة', mSize:'حجم النص', mSizeDec:'تصغير النص', mSizeInc:'تكبير النص', mSound:'الصوت', mPerf:"الأداء", pfTitle:"أداء الهاتف", pfHint:"اضبط تشغيل الحركات وعرضها بحسب قوة هاتفك. يُطبَّق الاختيار على كل أقسام الموقع ويبقى محفوظًا.", pfLow:"ضعيف", pfLowD:"للهواتف الضعيفة؛ بلا حركات", pfMid:"متوسط", pfMidD:"موصى به؛ متوازن", pfHigh:"قوي", pfHighD:"كل المؤثرات مفعّلة", pwLowT:"تحذير: الوضع الضعيف يقلّل المؤثرات", pwLow1:"تُطفأ معظم الحركات والمؤثرات الزخرفية.", pwLow2:"تُحذف الجسيمات والتمويه الزجاجي والمؤثرات الثقيلة أو تُبسَّط.", pwLow3:"يبدو الموقع أبسط وأقل بريقًا.", pwLow4:"تزداد سلاسة الصفحة على الهواتف الضعيفة ويقلّ استهلاك البطارية.", pwLow5:"يمكنك الرجوع إلى الوضع المتوسط متى شئت.", pwMidT:"العودة إلى الوضع المتوسط (موصى به)", pwMid1:"توازن بين الجمال والسلاسة، وهو الوضع الافتراضي للموقع.", pwMid2:"الحركات مفعّلة لكنها تتوقف مؤقتًا أثناء التمرير لتبقى الصفحة سلسة.", pwMid3:"تعمل معظم الهواتف في هذا الوضع دون تقطّع.", pwHighT:"تحذير: الوضع القوي ثقيل", pwHigh1:"قد يصبح هاتفك بطيئًا ومتقطعًا.", pwHigh2:"يزداد استهلاك البطارية وحرارة الجهاز.", pwHigh3:"على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.", pwHigh4:"قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.", pwHigh5:"إذا واجهت مشكلة فارجع إلى الوضع المتوسط.", pwOk:"فهمت، فعّله", pwNo:"إلغاء", mGuide:'دليل الموقع',
         mTheme:'مظهر التطبيق', tTheme:'المظهر', mMode:'وضع العرض', mDay:'نهار', mNight:'ليل', nbLabel:'الشريط السفلي', nbOn:'مفعّل', nbOff:'معطّل', nbgBtn:'الدليل', nbgSetT:'عن الشريط السفلي', nbgSetD:'خمسة أزرار للانتقال السريع بين الأقسام. الضغط المطوّل على زر أي قسم يفتح اختصارات صفحاته. يمكن تشغيل الشريط وإيقافه من المفتاح أعلى الصفحة الرئيسية.', nbgSetB:'الدليل', nbHint:'للوصول إلى الإعدادات يجب تفعيل الشريط السفلي', tNav:'الشريط', mNavTheme:'سمة الشريط السفلي', ntNeon:'نيون', ntBeam:'كشّاف', ntBubble:'فقاعة', ntLabels:'بعناوين', ntMagic:'سحري', tHelp:'المساعدة', mHelp:'دليل الاستخدام', gh1t:'القائمة السفلية', gh1d:'بنقرة واحدة تنتقل إلى الرئيسية أو الكاظميون أو مسجد القائم أو أخرى أو الإعدادات.', gh2t:'اختصار الصفحات', gh2d:'اضغط مطولاً على الكاظميون أو مسجد القائم أو أخرى لتظهر دائرة الصفحات؛ مرّر إلى الخيار ثم ارفع إصبعك.', gh3t:'اليوم بنظرة', gh3d:'شاهد وقت الصلاة القادم والمراسم القادمة والتاريخ والمناسبة وذكر اليوم في الصفحة الرئيسية.', gh4t:'تثبيت التطبيق', gh4d:'إذا سمح المتصفح يظهر زر «تثبيت» أعلى الصفحة.', mSoundHint:'صوت لمس هادئ', mCats:'فئات الإعدادات', cEmerald:'زمردي', cRuby:'ياقوتي', cSapphire:'أزرق', cAmethyst:'أرجواني', cAmber:'كهرماني', cOnyx:'أسود',
         today:'اليوم', tomorrow:'غداً', tomorrowParen:'(غداً)', holiday:'عطلة', noOcc:'لا توجد مناسبة رسمية مسجّلة اليوم',
         nextOcc:'المناسبة القادمة: ', zekrDay:'ذكر يوم ', zekrDone:'اكتمل ذكر اليوم ✓', zekrToday:'اليوم ', zekrOf:' من ',
@@ -3375,7 +3463,7 @@ html:not([data-ix]) :is(.ix-wrap,.ix-bd){ display:none !important; }
         wtTitle:'Today’s date & occasion', wzSub:'100 times',
         tFajr:'Fajr', tSunrise:'Sunrise', tDhuhr:'Dhuhr', tMaghrib:'Maghrib',
         pwaLong:'Install app', pwaShort:'Install', pwaAria:'Install the Heyat-e Kazemiyoon web app',
-        mOpen:'Menu & settings', nNav:'Main navigation', nHome:'Home', nHeyat:'Kazemiyoon', nQaem:'Qaem Mosque', nOther:'More', nSet:'Settings', sOwqat:'Prayer times', sZekr:'Daily dhikr', sDua:'Duas', sCal:'Calendar', sSalavat:'Salawat', sQuran:'Quran 24', sLive:'Live', sTour:'3D tour', sFrame:'Photo frame', sNazr:'Vows', sConvert:'Date converter', sFaq:'Assistant', sInstall:'Install app', mClose:'Close', mTitle:'Settings', mLang:'Language', mSize:'Text size', mSizeDec:'Smaller text', mSizeInc:'Larger text', mSound:'Sound', mGuide:'Site guide',
+        mOpen:'Menu & settings', nNav:'Main navigation', nHome:'Home', nHeyat:'Kazemiyoon', nQaem:'Qaem Mosque', nOther:'More', nSet:'Settings', sOwqat:'Prayer times', sZekr:'Daily dhikr', sDua:'Duas', sCal:'Calendar', sSalavat:'Salawat', sQuran:'Quran 24', sLive:'Live', sTour:'3D tour', sFrame:'Photo frame', sNazr:'Vows', sConvert:'Date converter', sFaq:'Assistant', sInstall:'Install app', mClose:'Close', mTitle:'Settings', mLang:'Language', mSize:'Text size', mSizeDec:'Smaller text', mSizeInc:'Larger text', mSound:'Sound', mPerf:"Speed", pfTitle:"Phone performance", pfHint:"Match how animations run and look to your phone’s power. The choice applies to every part of the site and is remembered.", pfLow:"Low", pfLowD:"Weaker phones; no animations", pfMid:"Medium", pfMidD:"Recommended; balanced", pfHigh:"High", pfHighD:"All effects on", pwLowT:"Warning: Low mode reduces effects", pwLow1:"Most animations and decorative motion are turned off.", pwLow2:"Particles, glass blur and heavy effects are removed or simplified.", pwLow3:"The site will look plainer and less polished.", pwLow4:"Pages run smoother on weaker phones and use less battery.", pwLow5:"You can switch back to Medium any time.", pwMidT:"Switch back to Medium (recommended)", pwMid1:"A balance between looks and smoothness; this is the site default.", pwMid2:"Animations stay on but pause briefly while you scroll to keep pages smooth.", pwMid3:"Most phones run without lag in this mode.", pwHighT:"Warning: High mode is heavy", pwHigh1:"Your phone may become slow and laggy.", pwHigh2:"Battery use and heat will increase.", pwHigh3:"On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.", pwHigh4:"Display errors may appear, or the browser may close the page.", pwHigh5:"If you notice problems, switch back to Medium.", pwOk:"I understand, enable it", pwNo:"Cancel", mGuide:'Site guide',
         mTheme:'App theme', tTheme:'Theme', mMode:'Appearance', mDay:'Day', mNight:'Night', nbLabel:'Bottom bar', nbOn:'On', nbOff:'Off', nbgBtn:'Guide', nbgSetT:'About the bottom bar', nbgSetD:'Five buttons for quick access to every section. Press and hold a section button to open shortcuts to its pages. Switch the bar on or off with the toggle at the top of the home page.', nbgSetB:'Guide', nbHint:'The bottom bar must be on to reach Settings', tNav:'Nav bar', mNavTheme:'Bottom bar theme', ntNeon:'Neon', ntBeam:'Spotlight', ntBubble:'Bubble', ntLabels:'Labels', ntMagic:'Magic', tHelp:'Help', mHelp:'How to use', gh1t:'Bottom menu', gh1d:'Tap once to open Home, Kazemiyoon, Qaem Mosque, More or Settings.', gh2t:'Page shortcuts', gh2d:'Press and hold Kazemiyoon, Qaem Mosque or More to open a half-circle of pages; slide to one and release.', gh3t:'Today at a glance', gh3d:'See the next prayer time, next event, today\'s date and occasion, and the daily dhikr on the home page.', gh4t:'Install the app', gh4d:'If your browser allows it, an “Install” button appears at the top of the page.', mSoundHint:'Soft tap sounds', mCats:'Settings categories', cEmerald:'Emerald', cRuby:'Ruby', cSapphire:'Sapphire', cAmethyst:'Amethyst', cAmber:'Amber', cOnyx:'Onyx',
         today:'Today', tomorrow:'Tomorrow', tomorrowParen:'(tomorrow)', holiday:'Holiday', noOcc:'No official occasion today',
         nextOcc:'Next: ', zekrDay:'Dhikr · ', zekrDone:'Today’s dhikr complete ✓', zekrToday:'Today ', zekrOf:' of ',
@@ -4328,7 +4416,7 @@ window.KZM_CORE = { ok:!!tehranFmt, setLang:setCoreLang, fa:fa, g2jdn:g2jdn, jdn
       if(fan !== f) return;
       f.classList.add('open');
       document.documentElement.classList.add('gfan-on');
-      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low';
       if(f.animate && !calm){
         [].forEach.call(f.querySelectorAll('.fw'), function(a, i){
           var tx = a.style.getPropertyValue('--tx'), ty = a.style.getPropertyValue('--ty');
@@ -4535,7 +4623,7 @@ window.KZM_CORE = { ok:!!tehranFmt, setLang:setCoreLang, fa:fa, g2jdn:g2jdn, jdn
     var ntTok = 0;
     function swapNavTheme(name){
       var nav = document.getElementById('gnav'), tok = ++ntTok;
-      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low';
       if(!nav || !nav.animate || calm){ root.setAttribute('data-nt', name); return; }
       var from = parseFloat(getComputedStyle(nav).opacity); if(!(from > 0)) from = 1;
       nav.getAnimations().forEach(function(a){ a.cancel(); });          /* ضربه‌ی پشت‌سرهم: انیمیشن قبلی کامل لغو می‌شود */
@@ -4559,6 +4647,32 @@ window.KZM_CORE = { ok:!!tehranFmt, setLang:setCoreLang, fa:fa, g2jdn:g2jdn, jdn
     }
     document.querySelectorAll('.lg-nt').forEach(function(b){ b.addEventListener('click', function(){ applyNavTheme(b.getAttribute('data-nt'), true); }); });
     applyNavTheme(LS.get('kazemiuon-navtheme'), false);
+
+    /* ----- عملکرد گوشی: انتخاب با هشدار (مثل صفحه‌ی ورود)؛ فقط بعد از «متوجه شدم» ذخیره می‌شود ----- */
+    (function(){
+      var P = window.KZM_PERF, pw0 = document.getElementById('kzm-pw'); if(!P || !pw0) return;
+      var pfBtns = [].slice.call(document.querySelectorAll('.lg-pf')), pw = document.getElementById('kzm-pw'), pending = null;
+      function mark(){ var n = P.level(); pfBtns.forEach(function(b){ b.setAttribute('aria-checked', String(b.getAttribute('data-pf') === n)); }); }
+      function fill(level){
+        var K = { low:'Low', mid:'Mid', high:'High' }[level], t = document.getElementById('kzm-pw-tt'), ul = document.getElementById('kzm-pw-list');
+        t.textContent = KZM.t('pw' + K + 'T'); ul.innerHTML = '';
+        for(var i = 1; i <= 5; i++){ var x = KZM.t('pw' + K + i); if(!x) continue; var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }
+      }
+      function openW(level){ pending = level; fill(level); pw.hidden = false; try{ document.getElementById('kzm-pw-no').focus({ preventScroll:true }); }catch(e){} }
+      function closeW(){ pending = null; pw.hidden = true; }
+      pfBtns.forEach(function(b){ b.addEventListener('click', function(){ var lv = b.getAttribute('data-pf'); if(lv !== P.level()) openW(lv); }); });
+      document.getElementById('kzm-pw-ok').addEventListener('click', function(){
+        if(pending){ LS.set(P.key, pending); P.apply(pending); mark(); }
+        closeW();
+      });
+      document.getElementById('kzm-pw-no').addEventListener('click', closeW);
+      pw.addEventListener('click', function(e){ if(e.target === pw) closeW(); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pw.hidden){ closeW(); e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+      window.addEventListener('kzm-perf', mark);
+      var ov = document.getElementById('kzm-overlay');
+      if(ov){ try{ new MutationObserver(function(){ if(!ov.classList.contains('open')) closeW(); }).observe(ov, { attributes:true, attributeFilter:['class'] }); }catch(e){} }
+      mark();
+    })();
 
     var tabsEl = document.getElementById('lg-tabs'), panel = document.getElementById('kzm-menu'), overlay = document.getElementById('kzm-overlay');
     if(!tabsEl || !panel) return;
@@ -4752,7 +4866,7 @@ window.KZM_CORE = { ok:!!tehranFmt, setLang:setCoreLang, fa:fa, g2jdn:g2jdn, jdn
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
   function ssSet(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
-  function mqReduce(){ try{ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
+  function mqReduce(){ try{ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low'); }catch(e){ return false; } }
 
   /* ---------- تنظیمات ---------- */
   var KEY = 'kazemiuon-island', FIRED_KEY = 'kzm-isl-fired';
@@ -5900,7 +6014,7 @@ function clockStr(t, sec){ var f = C.fa; return f(p2(t.h)) + ':' + f(p2(t.mi)) +
     if(!el || el._v === v) return;
     var first = el._v === undefined; el._v = v; el.textContent = v;
     if(first || anim === false || !el.animate) return;
-    try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(_){}
+    try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low') return; }catch(_){}
     el.animate([{ transform:'translateY(46%) scale(.9)', opacity:0, filter:'blur(3px)' }, { transform:'none', opacity:1, filter:'blur(0)' }], { duration:420, easing:'cubic-bezier(.2,.9,.25,1)' });
   }
   function digHTML(){
@@ -6876,6 +6990,7 @@ function clockStr(t, sec){ var f = C.fa; return f(p2(t.h)) + ':' + f(p2(t.mi)) +
     lastY = y;
   }, { passive:true });
   try{ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(){ buildSprings(); }); }catch(e){}
+  window.addEventListener('kzm-perf', function(){ buildSprings(); });
 
   /* ---------- تنظیمات: صفحه‌ی اصلی کوتاه + زیرصفحه‌های کوچک (سبک و بدون جلوه‌ی سنگین) ---------- */
   var uiPage = 'home', uiSig = '';

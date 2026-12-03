@@ -45,7 +45,7 @@
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
   function ssSet(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
-  function mqReduce(){ try{ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
+  function mqReduce(){ try{ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low'); }catch(e){ return false; } }
 
   /* ---------- تنظیمات ---------- */
   var KEY = 'kazemiuon-island', FIRED_KEY = 'kzm-isl-fired';
@@ -791,7 +791,7 @@ function clockStr(t, sec){ var f = C.fa; return f(p2(t.h)) + ':' + f(p2(t.mi)) +
     var f = cfg.quiet.from, e = cfg.quiet.to, h = (t && typeof t.h === 'number') ? t.h : C.tehranParts(new Date()).h;   /* همیشه ساعت تهران */
     return f === e ? false : (f < e ? (h >= f && h < e) : (h >= f || h < e));
   }
-  function buzz(p){ if(navigator.vibrate){ try{ navigator.vibrate(p); }catch(e){} } }
+  function buzz(p){ if(navigator.vibrate){ try{ if(navigator.userActivation && !navigator.userActivation.hasBeenActive) return; navigator.vibrate(p); }catch(e){} } }
   function tap(){ if(cfg.haptic && !inQuiet(S && S.t)) buzz(8); try{ if(K.tick) K.tick(); }catch(e){} }
 
   var chimeCtx = null;
@@ -1245,7 +1245,7 @@ function clockStr(t, sec){ var f = C.fa; return f(p2(t.h)) + ':' + f(p2(t.mi)) +
     if(!el || el._v === v) return;
     var first = el._v === undefined; el._v = v; el.textContent = v;
     if(first || anim === false || !el.animate) return;
-    try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(_){}
+    try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-perf') === 'low') return; }catch(_){}
     el.animate([{ transform:'translateY(46%) scale(.9)', opacity:0, filter:'blur(3px)' }, { transform:'none', opacity:1, filter:'blur(0)' }], { duration:420, easing:'cubic-bezier(.2,.9,.25,1)' });
   }
   function digHTML(){
@@ -2223,6 +2223,7 @@ function clockStr(t, sec){ var f = C.fa; return f(p2(t.h)) + ':' + f(p2(t.mi)) +
     lastY = y;
   }, { passive:true });
   try{ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(){ buildSprings(); }); }catch(e){}
+  window.addEventListener('kzm-perf', function(){ buildSprings(); });
 
   /* ---------- تنظیمات: صفحه‌ی اصلی کوتاه + زیرصفحه‌های کوچک (سبک و بدون جلوه‌ی سنگین) ---------- */
   var uiPage = 'home', uiSig = '';

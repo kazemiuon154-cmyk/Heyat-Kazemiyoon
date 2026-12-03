@@ -447,6 +447,13 @@ body{font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;background:var(--notte)
       <button type="button" role="radio" aria-checked="false" data-ld="full" data-i18n="ldFull">کامل</button>
     </div>
   </div>
+  <div class="ent-row"><span data-i18n="pfLabel">عملکرد گوشی</span>
+    <div class="ent-seg" role="radiogroup">
+      <button type="button" role="radio" aria-checked="false" data-pf="low" data-i18n="pfLow">ضعیف</button>
+      <button type="button" role="radio" aria-checked="true" data-pf="mid" data-i18n="pfMid">متوسط</button>
+      <button type="button" role="radio" aria-checked="false" data-pf="high" data-i18n="pfHigh">قوی</button>
+    </div>
+  </div>
 </div></div></nav>
 <div class="kzm-warn" role="alertdialog" aria-modal="true" aria-labelledby="kzm-w-t" hidden>
   <div class="kzm-warn__box">
@@ -457,6 +464,17 @@ body{font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;background:var(--notte)
     <div class="kzm-warn__act">
       <button type="button" class="kzm-warn__no" data-i18n="wNo">انصراف</button>
       <button type="button" class="kzm-warn__ok" data-i18n="wOk">متوجه شدم، فعال کن</button>
+    </div>
+  </div>
+</div>
+
+<div class="kzm-warn" id="kzm-pw" role="alertdialog" aria-modal="true" aria-labelledby="kzm-pw-t" hidden>
+  <div class="kzm-warn__box">
+    <p class="kzm-warn__t" id="kzm-pw-t"><span aria-hidden="true">⚠️ </span><span id="kzm-pw-tt"></span></p>
+    <ul id="kzm-pw-list"></ul>
+    <div class="kzm-warn__act">
+      <button type="button" class="kzm-warn__no" id="kzm-pw-no" data-i18n="wNo">انصراف</button>
+      <button type="button" class="kzm-warn__ok" id="kzm-pw-ok" data-i18n="wOk">متوجه شدم، فعال کن</button>
     </div>
   </div>
 </div>
@@ -572,6 +590,10 @@ const blocco = document.querySelector('[data-blocco]');
 const titolo = document.querySelector('[data-titolo]');
 const entrano = [...document.querySelectorAll('[data-entra]')];
 const TAU = Math.PI * 2;
+/* عملکرد گوشی (kzm-perf): low = پس‌زمینه‌ی ثابت، mid = ۳۰ فریم و ریزتر، high = کامل */
+let perfLvl = (() => { try { const v = localStorage.getItem('kzm-perf'); return v === 'low' || v === 'high' ? v : 'mid'; } catch (e) { return 'mid'; } })();
+document.documentElement.setAttribute('data-perf', perfLvl);
+let lastDraw = 0;
 const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
 
 /* ---------------------------------------------------------------- il titolo in lettere (le parole non si spezzano) */
@@ -648,10 +670,10 @@ function misura() {
   const r = pagina.getBoundingClientRect();
   W = Math.max(1, r.width);
   H = Math.max(1, r.height);
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  dpr = Math.min(window.devicePixelRatio || 1, perfLvl === 'low' ? 1 : perfLvl === 'mid' ? 1.5 : 2);
   tela.width = Math.round(W * dpr);
   tela.height = Math.round(H * dpr);
-  C = W < 760 ? 6 : 8;
+  C = W < 760 ? (perfLvl === 'low' ? 9 : perfLvl === 'mid' ? 7 : 6) : (perfLvl === 'low' ? 12 : perfLvl === 'mid' ? 9 : 8);
   cols = Math.ceil(W / C) + 1;
   rows = Math.ceil(H / C) + 1;
   campo = new Float32Array((cols + 1) * (rows + 1));
@@ -772,7 +794,7 @@ function passo(time, dtMs) {
   const vuole = punta.dentro && st.sale > 0.98 ? 1 : 0;
   punta.fv += (30 * (vuole - punta.forza) - 9 * punta.fv) * dt;
   punta.forza = clamp(0, 1.3, punta.forza + punta.fv * dt);
-  disegna();
+  if (perfLvl !== 'mid' || time - lastDraw >= 0.031) { lastDraw = time; disegna(); }
 }
 function segui(e) {
   const r = pagina.getBoundingClientRect();
@@ -798,7 +820,7 @@ giro.fromTo(st, { fase: 0 }, { fase: 1, duration: GIRO, ease: 'none', immediateR
 let visibile = true;
 let acceso = false;
 function accendi() {
-  const vuole = visibile && !document.hidden && !RIDOTTO;
+  const vuole = visibile && !document.hidden && !RIDOTTO && perfLvl !== 'low';
   if (vuole === acceso) return;
   acceso = vuole;
   if (acceso) {
@@ -817,6 +839,7 @@ document.addEventListener('visibilitychange', accendi);
 
 function apri() {
   document.documentElement.classList.remove('kzm-wait');
+  if (perfLvl === 'low') st.sale = 1;
   misura();
   if (RIDOTTO) {
     disegna();
@@ -892,9 +915,9 @@ addEventListener('pageshow', (e) => {
 
 /* زبان و صدا */
 const ENT = {
-  fa: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحیم', title: 'به هیئت کاظمیون خوش آمدید.', btn: 'ورود به سایت', media: 'کاظمیون مدیا', settings: 'تنظیمات', open: 'باز کردن', close: 'بستن', lang: 'زبان', sound: 'صدا', ldLabel: 'لودر ورود', ldLite: 'سبک (پیشنهادی)', ldFull: 'کامل', wTitle: 'هشدار: حالت کامل سنگین است', w1: 'ممکن است گوشی شما کند و لگ‌دار شود.', w2: 'مصرف باتری و گرمای گوشی بیشتر می‌شود.', w3: 'روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.', w4: 'ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.', w5: 'اگر مشکلی دیدید، دوباره به حالت سبک برگردید.', wOk: 'متوجه شدم، فعال کن', wNo: 'انصراف' },
-  ar: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحيم', title: 'أهلاً بكم في هيئة الكاظميين.', btn: 'الدخول إلى الموقع', media: 'كاظميون ميديا', settings: 'الإعدادات', open: 'فتح', close: 'إغلاق', lang: 'اللغة', sound: 'الصوت', ldLabel: 'لودر الدخول', ldLite: 'خفيف (موصى به)', ldFull: 'كامل', wTitle: 'تحذير: الوضع الكامل ثقيل', w1: 'قد يصبح هاتفك بطيئًا ومتقطعًا.', w2: 'يزداد استهلاك البطارية وحرارة الجهاز.', w3: 'على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.', w4: 'قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.', w5: 'إذا واجهت مشكلة فارجع إلى الوضع الخفيف.', wOk: 'فهمت، فعّله', wNo: 'إلغاء' },
-  en: { dir: 'ltr', eyebrow: 'بسم الله الرحمن الرحيم', title: 'Welcome to Heyat Kazemiyoon.', btn: 'Enter the site', media: 'Kazemiyoon Media', settings: 'Settings', open: 'Open', close: 'Close', lang: 'Language', sound: 'Sound', ldLabel: 'Entry loader', ldLite: 'Light (recommended)', ldFull: 'Full', wTitle: 'Warning: Full mode is heavy', w1: 'Your phone may become slow and laggy.', w2: 'Battery use and heat will increase.', w3: 'On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.', w4: 'Display errors may appear, or the browser may close the page.', w5: 'If you notice problems, switch back to Light mode.', wOk: 'I understand, enable it', wNo: 'Cancel' }
+  fa: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحیم', title: 'به هیئت کاظمیون خوش آمدید.', btn: 'ورود به سایت', media: 'کاظمیون مدیا', settings: 'تنظیمات', open: 'باز کردن', close: 'بستن', lang: 'زبان', sound: 'صدا', ldLabel: 'لودر ورود', ldLite: 'سبک (پیشنهادی)', ldFull: 'کامل', wTitle: 'هشدار: حالت کامل سنگین است', w1: 'ممکن است گوشی شما کند و لگ‌دار شود.', w2: 'مصرف باتری و گرمای گوشی بیشتر می‌شود.', w3: 'روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.', w4: 'ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.', w5: 'اگر مشکلی دیدید، دوباره به حالت سبک برگردید.', wOk: 'متوجه شدم، فعال کن', wNo: 'انصراف', pfLabel: 'عملکرد گوشی', pfLow: 'ضعیف', pfMid: 'متوسط', pfHigh: 'قوی', pwLowT: 'هشدار: حالت ضعیف جلوه‌ها را کم می‌کند', pwLow1: 'بیشتر انیمیشن‌ها و حرکت‌های تزئینی خاموش می‌شوند.', pwLow2: 'ذرات، بلور شیشه‌ای و افکت‌های سنگین حذف یا ساده می‌شوند.', pwLow3: 'ظاهر سایت ساده‌تر و کم‌جلوه‌تر دیده می‌شود.', pwLow4: 'روانی صفحه روی گوشی‌های ضعیف بیشتر و مصرف باتری کمتر می‌شود.', pwLow5: 'هر وقت خواستید، دوباره به حالت متوسط برگردید.', pwMidT: 'بازگشت به حالت متوسط (پیشنهادی)', pwMid1: 'تعادل بین زیبایی و روانی است و پیش‌فرض سایت همین حالت است.', pwMid2: 'انیمیشن‌ها فعال‌اند، ولی هنگام اسکرول موقتاً می‌ایستند تا صفحه روان بماند.', pwMid3: 'بیشتر گوشی‌ها در این حالت بدون لگ کار می‌کنند.', pwHighT: 'هشدار: حالت قوی سنگین است', pwHigh1: 'ممکن است گوشی شما کند و لگ‌دار شود.', pwHigh2: 'مصرف باتری و گرمای گوشی بیشتر می‌شود.', pwHigh3: 'روی گوشی‌های ضعیف ممکن است صفحه چند ثانیه یخ بزند یا انیمیشن ناقص و پرش‌دار نشان داده شود.', pwHigh4: 'ممکن است خطای نمایش پیش بیاید یا مرورگر صفحه را ببندد.', pwHigh5: 'اگر مشکلی دیدید، دوباره به حالت متوسط برگردید.' },
+  ar: { dir: 'rtl', eyebrow: 'بسم الله الرحمن الرحيم', title: 'أهلاً بكم في هيئة الكاظميين.', btn: 'الدخول إلى الموقع', media: 'كاظميون ميديا', settings: 'الإعدادات', open: 'فتح', close: 'إغلاق', lang: 'اللغة', sound: 'الصوت', ldLabel: 'لودر الدخول', ldLite: 'خفيف (موصى به)', ldFull: 'كامل', wTitle: 'تحذير: الوضع الكامل ثقيل', w1: 'قد يصبح هاتفك بطيئًا ومتقطعًا.', w2: 'يزداد استهلاك البطارية وحرارة الجهاز.', w3: 'على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.', w4: 'قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.', w5: 'إذا واجهت مشكلة فارجع إلى الوضع الخفيف.', wOk: 'فهمت، فعّله', wNo: 'إلغاء', pfLabel: 'أداء الهاتف', pfLow: 'ضعيف', pfMid: 'متوسط', pfHigh: 'قوي', pwLowT: 'تحذير: الوضع الضعيف يقلّل المؤثرات', pwLow1: 'تُطفأ معظم الحركات والمؤثرات الزخرفية.', pwLow2: 'تُحذف الجسيمات والتمويه الزجاجي والمؤثرات الثقيلة أو تُبسَّط.', pwLow3: 'يبدو الموقع أبسط وأقل بريقًا.', pwLow4: 'تزداد سلاسة الصفحة على الهواتف الضعيفة ويقلّ استهلاك البطارية.', pwLow5: 'يمكنك الرجوع إلى الوضع المتوسط متى شئت.', pwMidT: 'العودة إلى الوضع المتوسط (موصى به)', pwMid1: 'توازن بين الجمال والسلاسة، وهو الوضع الافتراضي للموقع.', pwMid2: 'الحركات مفعّلة لكنها تتوقف مؤقتًا أثناء التمرير لتبقى الصفحة سلسة.', pwMid3: 'تعمل معظم الهواتف في هذا الوضع دون تقطّع.', pwHighT: 'تحذير: الوضع القوي ثقيل', pwHigh1: 'قد يصبح هاتفك بطيئًا ومتقطعًا.', pwHigh2: 'يزداد استهلاك البطارية وحرارة الجهاز.', pwHigh3: 'على الهواتف الضعيفة قد تتجمد الصفحة لثوانٍ أو تظهر الحركة ناقصة ومتقطعة.', pwHigh4: 'قد تظهر أخطاء في العرض أو يغلق المتصفح الصفحة.', pwHigh5: 'إذا واجهت مشكلة فارجع إلى الوضع المتوسط.' },
+  en: { dir: 'ltr', eyebrow: 'بسم الله الرحمن الرحيم', title: 'Welcome to Heyat Kazemiyoon.', btn: 'Enter the site', media: 'Kazemiyoon Media', settings: 'Settings', open: 'Open', close: 'Close', lang: 'Language', sound: 'Sound', ldLabel: 'Entry loader', ldLite: 'Light (recommended)', ldFull: 'Full', wTitle: 'Warning: Full mode is heavy', w1: 'Your phone may become slow and laggy.', w2: 'Battery use and heat will increase.', w3: 'On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.', w4: 'Display errors may appear, or the browser may close the page.', w5: 'If you notice problems, switch back to Light mode.', wOk: 'I understand, enable it', wNo: 'Cancel', pfLabel: 'Phone performance', pfLow: 'Low', pfMid: 'Medium', pfHigh: 'High', pwLowT: 'Warning: Low mode reduces effects', pwLow1: 'Most animations and decorative motion are turned off.', pwLow2: 'Particles, glass blur and heavy effects are removed or simplified.', pwLow3: 'The site will look plainer and less polished.', pwLow4: 'Pages run smoother on weaker phones and use less battery.', pwLow5: 'You can switch back to Medium any time.', pwMidT: 'Switch back to Medium (recommended)', pwMid1: 'A balance between looks and smoothness; this is the site default.', pwMid2: 'Animations stay on but pause briefly while you scroll to keep pages smooth.', pwMid3: 'Most phones run without lag in this mode.', pwHighT: 'Warning: High mode is heavy', pwHigh1: 'Your phone may become slow and laggy.', pwHigh2: 'Battery use and heat will increase.', pwHigh3: 'On weaker phones the page may freeze for a few seconds or the animation may look broken and choppy.', pwHigh4: 'Display errors may appear, or the browser may close the page.', pwHigh5: 'If you notice problems, switch back to Medium.' }
 };
 const entGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const entSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -1020,6 +1043,35 @@ warnBox.querySelector('.kzm-warn__no').addEventListener('click', () => warnOpen(
 warnBox.addEventListener('click', (e) => { if (e.target === warnBox) warnOpen(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !warnBox.hidden) { warnOpen(false); e.stopImmediatePropagation(); } }, true);
 ldMark();
+
+/* عملکرد گوشی: ضعیف / متوسط / قوی — پیش‌فرض «متوسط»؛ فقط بعد از تأیید هشدار عوض و برای همیشه (kzm-perf) ذخیره می‌شود */
+const pfBtns = entBox.querySelectorAll('[data-pf]'), pwBox = document.getElementById('kzm-pw');
+let pwPending = null;
+const pfMark = () => pfBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.pf === perfLvl)));
+function pwFill(level) {
+  const t = ENT[entLang], K = { low: 'Low', mid: 'Mid', high: 'High' }[level];
+  document.getElementById('kzm-pw-tt').textContent = t['pw' + K + 'T'] || '';
+  const ul = document.getElementById('kzm-pw-list');
+  ul.textContent = '';
+  for (let i = 1; i <= 5; i++) { const x = t['pw' + K + i]; if (!x) continue; const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }
+}
+function pwOpen(level) { pwPending = level; pwFill(level); pwBox.hidden = false; document.getElementById('kzm-pw-no').focus(); }
+function pwClose() { pwPending = null; pwBox.hidden = true; }
+function perfCommit(level) {
+  perfLvl = level;
+  entSet('kzm-perf', level);
+  document.documentElement.setAttribute('data-perf', level);
+  if (level === 'low') st.sale = 1;
+  accendi();
+  misura();
+  pfMark();
+}
+pfBtns.forEach((b) => b.addEventListener('click', () => { if (b.dataset.pf !== perfLvl) pwOpen(b.dataset.pf); }));
+document.getElementById('kzm-pw-ok').addEventListener('click', () => { if (pwPending) perfCommit(pwPending); pwClose(); });
+document.getElementById('kzm-pw-no').addEventListener('click', pwClose);
+pwBox.addEventListener('click', (e) => { if (e.target === pwBox) pwClose(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pwBox.hidden) { pwClose(); e.stopImmediatePropagation(); } }, true);
+pfMark();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){});});}</script>
 </body>
