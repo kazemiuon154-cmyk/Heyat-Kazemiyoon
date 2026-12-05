@@ -861,8 +861,17 @@ addEventListener('resize', () => {
   if (attesa) attesa.kill();
   attesa = gsap.delayedCall(0.1, misura);
 });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(apri);
-else apri();
+/* انیمیشن ورود فقط یک بار و فقط بعد از ساخته‌شدن عنوان اجرا می‌شود.
+   باگ قبلی: وقتی فونت در کش بود، apri() همان لحظه اجرا می‌شد و «kzm-wait» را برمی‌داشت، اما عنوان کمی بعد (در اسکریپت
+   تنظیمات) دوباره ساخته می‌شد؛ پس متن کامل نمایش داده می‌شد و بعد از ۱ ثانیه از صفر دوباره روی خودش انیمیت می‌شد.
+   اگر فونت دیر برسد هم بعد از ۲٫۲ ثانیه شروع می‌شود و رسیدن دیرهنگام فونت فقط چیدمان را تازه می‌کند. */
+let apriFatto = false, fontPronto = false, titoloPronto = false;
+function apriUnaVolta() { if (apriFatto) return; apriFatto = true; apri(); }
+function provaApri() { if (fontPronto && titoloPronto) apriUnaVolta(); }
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { fontPronto = true; if (apriFatto) misura(); else provaApri(); });
+  setTimeout(() => { titoloPronto = true; apriUnaVolta(); }, 2200);
+} else { fontPronto = true; setTimeout(() => { titoloPronto = true; apriUnaVolta(); }, 0); }
 
 </script>
 <script>
@@ -1026,6 +1035,7 @@ entSw.addEventListener('click', () => {
 });
 entSw.setAttribute('aria-checked', String(entSound));
 entSetLang(entLang, false);
+titoloPronto = true; provaApri(); /* عنوان ساخته شد: حالا انیمیشن ورود می‌تواند شروع شود */
 
 /* انتخاب لودر در تنظیمات: «سبک» فوری؛ «کامل» فقط بعد از تأیید هشدار */
 const ldBtns = entBox.querySelectorAll('[data-ld]'), warnBox = document.querySelector('.kzm-warn');
