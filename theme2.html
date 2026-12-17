@@ -1734,6 +1734,25 @@ html[dir="rtl"] .uvr01-two .bar{transform-origin:100% 50%}
 .cal-day span{color:var(--mute);font-weight:600;font-size:.9em}
 .cal-day b{color:var(--gold)}
 
+/* ---- v6: انیمیشن دایره‌ای کلید تم حتی وقتی «کاهش حرکت» روشن است (اندروید) ---- */
+@media (prefers-reduced-motion:reduce){
+  .uvr03-thm .rv{transition:clip-path .7s cubic-bezier(.22,1,.36,1)!important}
+  .uvr03-thm .ic,.uvr03-thm svg,.uvr03-thm{transition-duration:.4s!important}
+  .uvr03-thm .ic{transition-property:background,box-shadow,scale!important}
+  .uvr03-thm svg{transition-property:rotate,scale,opacity!important}
+}
+
+/* ---- v7: کلید تم با برچسب کامل در موبایل + حذف لگ هنگام تعویض تم ---- */
+@media (max-width:640px){
+  .uvr03-thm span:last-child{display:inline!important;font-size:.92em}
+  .uvr03-thm{padding:.35em .35em .35em 1em!important}
+}
+html.tsw *,html.tsw *::before,html.tsw *::after{transition:none!important}
+html.tsw .uvr03-thm .rv{transition:clip-path .5s cubic-bezier(.22,1,.36,1)!important}
+html.tsw .uvr03-thm .ic,html.tsw .uvr03-thm .ic svg{transition-duration:.35s!important}
+html.tsw .uvr03-thm .ic{transition-property:background,box-shadow!important}
+html.tsw .uvr03-thm .ic svg{transition-property:rotate,scale,opacity!important}
+
 </style>
 
 
@@ -1750,7 +1769,6 @@ html[dir="rtl"] .uvr01-two .bar{transform-origin:100% 50%}
     <span>کاظمیون</span>
   </a>
     <label class="uvr03-thm" id="themeSw"><input type="checkbox" role="switch" aria-label="تم تیره"><span class="rv" aria-hidden="true"></span><span class="ic" aria-hidden="true"><svg class="su" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="mo" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span><span>تم تیره</span></label>
-<a class="v1" href="index.html">تم قبلی</a>
 <button class="gear" id="setBtn" type="button" aria-haspopup="dialog" aria-label="باز کردن تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </header>
 
@@ -1920,7 +1938,7 @@ html[dir="rtl"] .uvr01-two .bar{transform-origin:100% 50%}
   <p>هیئت کاظمیون خرم‌آباد · قاضی‌آباد، مسجد حضرت قائم (عج)</p>
 </footer>
 
-<div class="spn" id="sp" hidden><div class="sp-back" data-close></div><div class="sp-sheet" role="dialog" aria-modal="true" aria-labelledby="spT"><div class="sp-grab" aria-hidden="true"></div><header><h2 id="spT">تنظیمات</h2><button class="sp-x" type="button" data-close data-autofocus aria-label="بستن تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><section class="sp-sec"><h3>زبان</h3><div class="seg" id="langSeg" role="radiogroup" aria-label="زبان سایت" data-no-i18n><label><input type="radio" name="lang" value="fa"><span>فارسی</span></label><label><input type="radio" name="lang" value="ar"><span>العربية</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div></section><section class="sp-sec"><h3>نمایش</h3><div class="foot-theme"><fieldset class="uv-rth" id="themePick"><legend>نمایش</legend><div class="gr"><label><input type="radio" name="uv-rth" value="light"><span class="pv lt" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم روشن</span></label><label><input type="radio" name="uv-rth" value="dark"><span class="pv dk" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم تیره</span></label><label><input type="radio" name="uv-rth" value="system" checked><span class="pv au" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">مثل دستگاه</span></label></div></fieldset></div><label class="uvr03-row" id="oabSw"><input type="checkbox" role="switch"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="bd"><b>نوار اعلان مناسبت</b><span class="tx" aria-hidden="true"><i class="off">خاموش</i><i class="on">روشن</i></span></span><span class="tr" aria-hidden="true"><span class="th"></span></span></label></section><section class="sp-sec"><h3>اشتراک‌گذاری و داده‌ها</h3><a class="btn-s" href="index.html"><span>رفتن به تم قبلی</span></a><button type="button" class="btn-s" data-open-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><span>نمایش QR سایت</span></button><button type="button" class="btn-s dg" id="wipeBtn"><span>پاک کردن داده‌های ذخیره‌شده</span></button></section></div></div>
+<div class="spn" id="sp" hidden><div class="sp-back" data-close></div><div class="sp-sheet" role="dialog" aria-modal="true" aria-labelledby="spT"><div class="sp-grab" aria-hidden="true"></div><header><h2 id="spT">تنظیمات</h2><button class="sp-x" type="button" data-close data-autofocus aria-label="بستن تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><section class="sp-sec"><h3>زبان</h3><div class="seg" id="langSeg" role="radiogroup" aria-label="زبان سایت" data-no-i18n><label><input type="radio" name="lang" value="fa"><span>فارسی</span></label><label><input type="radio" name="lang" value="ar"><span>العربية</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div></section><section class="sp-sec"><h3>نمایش</h3><div class="foot-theme"><fieldset class="uv-rth" id="themePick"><legend>نمایش</legend><div class="gr"><label><input type="radio" name="uv-rth" value="light"><span class="pv lt" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم روشن</span></label><label><input type="radio" name="uv-rth" value="dark"><span class="pv dk" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم تیره</span></label><label><input type="radio" name="uv-rth" value="system" checked><span class="pv au" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">مثل دستگاه</span></label></div></fieldset></div><label class="uvr03-row" id="oabSw"><input type="checkbox" role="switch"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="bd"><b>نوار اعلان مناسبت</b><span class="tx" aria-hidden="true"><i class="off">خاموش</i><i class="on">روشن</i></span></span><span class="tr" aria-hidden="true"><span class="th"></span></span></label></section><section class="sp-sec"><h3>اشتراک‌گذاری و داده‌ها</h3><a class="btn-s" id="goV1" href="index.html"><span>رفتن به تم قبلی</span></a><button type="button" class="btn-s" data-open-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><span>نمایش QR سایت</span></button><button type="button" class="btn-s dg" id="wipeBtn"><span>پاک کردن داده‌های ذخیره‌شده</span></button></section></div></div>
 <div class="uvq13-qr" id="qrBox" hidden><div class="scr" data-close></div><div class="dl" role="dialog" aria-modal="true" aria-labelledby="qrT"><button type="button" class="x" data-close data-autofocus aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="ti" id="qrT">سایت را در گوشی دیگر باز کنید</p><p class="sb">با دوربین گوشی، کد را اسکن کنید.</p><p class="nq">QR پس از انتشار سایت روی یک آدرس اینترنتی ساخته می‌شود.</p><div class="bd"><div class="qr"><span id="qrSvg" role="img" aria-label="QR" style="display:block"></span><i class="ls" aria-hidden="true"></i></div><ol><li>دوربین را باز کنید</li><li>دوربین را روی کد بگیرید</li><li>روی لینکی که نمایان می‌شود بزنید</li></ol></div><p class="ur" id="qrUrl"></p><div class="ac"><button type="button" data-close>بستن</button><button type="button" class="sc" id="qrCopy">کپی لینک</button></div></div></div>
 <div class="uv-otc" id="otcBox" hidden><div class="scr" data-close></div><div class="dl" role="alertdialog" aria-modal="true" aria-labelledby="otT" aria-describedby="otD"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></span><p class="ti" id="otT">پاک کردن داده‌های ذخیره‌شده</p><p class="ds" id="otD">شمارش ذکرها و تنظیمات این دستگاه پاک می‌شود. برای تأیید، این کلمه را بنویسید: <code id="otcWord" data-no-i18n></code></p><input id="otcIn" aria-label="کلمهٔ تأیید" autocomplete="off" spellcheck="false"><div class="ac"><button type="button" class="cl" data-close data-autofocus>انصراف</button><button type="button" class="dg" id="otcGo" disabled>پاک شود</button></div></div></div>
 <div class="uvq09-tzn" id="tznBox"><div class="tt" role="status"><span class="clk" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ct"></i></span><span class="tx"><b>ساعت دستگاه شما با خرم‌آباد فرق دارد</b><small class="z1"></small><small class="z2"></small></span><button type="button" class="hm" aria-pressed="false">ساعت خرم‌آباد</button><button type="button" class="xx" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
@@ -2624,14 +2642,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   UI.reveal = function(fn, el){
-    var rm = false; try{ rm = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-    if(!document.startViewTransition || rm){ fn(); return; }
-    var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: innerWidth / 2, top: 0, width: 0, height: 0 };
+    var root = document.documentElement, r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: innerWidth / 2, top: 0, width: 0, height: 0 };
     var x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var rm = false; try{ rm = matchMedia('(prefers-reduced-motion: reduce)').matches && false; }catch(e){}
+    if(UI._rv){ fn(); return; }
+    UI._rv = true;
     try{
-      var vt = document.startViewTransition(fn);
-      vt.ready.then(function(){ document.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 600, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }); }).catch(function(){});
-    }catch(e){ fn(); }
+      var old = getComputedStyle(document.body).backgroundColor, ov = document.createElement('div'), t0 = null, DUR = 520;
+      ov.setAttribute('aria-hidden', 'true');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:' + old + ';will-change:mask-image';
+      root.classList.add('tsw'); document.body.appendChild(ov);
+      fn();
+      var ease = function(p){ return 1 - Math.pow(1 - p, 3); };
+      var step = function(ts){
+        if(t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / DUR), rad = R * ease(p);
+        var m = 'radial-gradient(circle at ' + x + 'px ' + y + 'px, transparent ' + rad + 'px, #000 ' + (rad + 1.5) + 'px)';
+        ov.style.webkitMaskImage = m; ov.style.maskImage = m;
+        if(p < 1) requestAnimationFrame(step); else { ov.remove(); root.classList.remove('tsw'); UI._rv = false; }
+      };
+      requestAnimationFrame(step);
+    }catch(err){ root.classList.remove('tsw'); UI._rv = false; fn(); }
   };
 
   document.addEventListener('visibilitychange', function(){ document.body.classList.toggle('is-hidden', document.hidden); });
@@ -3426,6 +3457,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $('toTop') && $('toTop').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   I.init();
+})();
+
+
+/* ---- انتخاب تم سایت: کاربر روی تم دوم می‌ماند تا خودش به تم قبلی برگردد ---- */
+(function(){
+  try{ localStorage.setItem('kzm-site-theme','2'); }catch(e){}
+  var g = document.getElementById('goV1');
+  if(g){
+    var off = function(){ try{ localStorage.setItem('kzm-site-theme','1'); }catch(e){} };
+    g.addEventListener('click', off); g.addEventListener('auxclick', off);
+  }
 })();
 
 </script>

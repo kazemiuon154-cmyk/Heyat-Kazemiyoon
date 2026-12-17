@@ -56,7 +56,8 @@
 //   v7:  کارت اشتراک‌گذاری روز، اصلاح اوقات شرعی نزدیک نوروز و تاریخ قمری صفحه‌ی تبدیل، ثبت درست SW در همه‌ی صفحه‌ها
 //   v6:  کارت اشتراک‌گذاری به index.html اضافه شد
 //   v69: تم دوم سایت (theme2.html) به کش اضافه شد
-const CACHE_VERSION = 'kazemiuon-v69';
+//   v70: انتخاب تم ماندگار، کلید تم کامل و بدون لگ
+const CACHE_VERSION = 'kazemiuon-v70';
 const CORE_ASSETS = [
   './',
   './index.html',
