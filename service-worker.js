@@ -55,12 +55,14 @@
 //   v8:  صفحه‌ی جدید «زیارت سه‌بعدی»، دسته‌بندی منوی دسترسی سریع و انتقال مرکز دانلود به منوی همبرگری
 //   v7:  کارت اشتراک‌گذاری روز، اصلاح اوقات شرعی نزدیک نوروز و تاریخ قمری صفحه‌ی تبدیل، ثبت درست SW در همه‌ی صفحه‌ها
 //   v6:  کارت اشتراک‌گذاری به index.html اضافه شد
-const CACHE_VERSION = 'kazemiuon-v68';
+//   v69: تم دوم سایت (theme2.html) به کش اضافه شد
+const CACHE_VERSION = 'kazemiuon-v69';
 const CORE_ASSETS = [
   './',
   './index.html',
   './welcome.html',
   './contact.html',
+  './theme2.html',
   './kazemiyoon.html',
   './masjed-qaem.html',
   './other.html',
