@@ -882,7 +882,8 @@ if (document.fonts && document.fonts.ready) {
 </script>
 <script>
 /* دکمه‌ی ورود: نشانه‌ی «وارد شد» را می‌گذارد و می‌رود به صفحه‌ی اصلی سایت */
-const TARGET = 'index.html';
+/* اگر کاربر تم دوم را انتخاب کرده باشد، بعد از «ورود به سایت» تم دوم باز می‌شود */
+const TARGET = (function () { try { return localStorage.getItem('kzm-site-theme') === '2' ? 'theme2.html' : 'index.html'; } catch (e) { return 'index.html'; } })();
 let entering = false;
 const LOADER_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 8600; /* رفت و برگشت کامل انیمیشن (--t=8s + تأخیر حروف)؛ اگر --t را عوض کردی این را هم متناسب کن */
 const loaderEl = document.querySelector('.kzm-ld');
