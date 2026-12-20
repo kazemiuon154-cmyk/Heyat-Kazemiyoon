@@ -3140,7 +3140,7 @@
 .cal-dot{ width:6px; height:6px; }
 .cal-day-has-event{ background:rgba(255,203,61,0.07); border-color:rgba(255,203,61,0.22); }
 .cal-day-has-event:has(.cal-dot-gold){ background:linear-gradient(180deg, rgba(255,203,61,0.04), rgba(255,203,61,0.20)); border-color:rgba(255,203,61,0.4); }
-.cal-day-has-event:has(.cal-dot-crimson){ background:linear-gradient(180deg, rgba(45,212,120,0.04), rgba(45,212,120,0.20)); border-color:rgba(45,212,120,0.38); }
+.cal-day-has-event:has(.cal-dot-crimson){ background:linear-gradient(180deg, rgba(var(--crimson-rgb),0.04), rgba(var(--crimson-rgb),0.20)); border-color:rgba(var(--crimson-rgb),0.38); }
 .cal-day-has-event:has(.cal-dot-birth){ background:linear-gradient(180deg, rgba(255,126,184,0.04), rgba(255,126,184,0.22)); border-color:rgba(255,126,184,0.45); }
 .cal-day-has-event:has(.cal-dot-eid){ background:linear-gradient(180deg, rgba(45,212,191,0.04), rgba(45,212,191,0.22)); border-color:rgba(45,212,191,0.45); }
 .cal-day-has-event:has(.cal-dot-mourn){ background:linear-gradient(180deg, rgba(179,157,255,0.04), rgba(179,157,255,0.22)); border-color:rgba(179,157,255,0.45); }
@@ -3892,6 +3892,7 @@ html[dir="ltr"] .kzm-chev{ transform:scaleX(-1); }
 @media (prefers-reduced-motion: reduce){ .kzm-overlay, .kzm-menu, .kzm-switch i{ transition:none; } }
 </style>
 <link rel="stylesheet" href="gset.css">
+<script>/* مهاجرت یک‌باره‌ی تم: پیش‌فرض سایت «کهربایی» شد (قبل از بارگذاری gset.js تا همان رفرش اول اعمال شود) */try{var _l=localStorage;if(_l.getItem('kazemiuon-theme-ver')!=='2'){var _t=_l.getItem('kazemiuon-theme');if(!_t||_t==='emerald'||_t==='default'||_t==='haram')_l.setItem('kazemiuon-theme','amber');_l.setItem('kazemiuon-theme-ver','2');}}catch(e){}</script>
 <script src="gset.js"></script>
 <link rel="stylesheet" href="gnav.css">
 <script src="gnav.js"></script>
