@@ -13,7 +13,7 @@
 
 .isl{
   --isl-w:14px; --isl-h:14px; --isl-r:7px; --ac:255,203,61; --k:1; --ch:36px; --isl-top:10px; --sky:70,88,205;
-  --glow:var(--crimson-rgb); --bg:#040c08;
+  --glow:var(--crimson-rgb); --bg:#0c0904;
   position:fixed; z-index:140; top:calc(var(--isl-top) + env(safe-area-inset-top, 0px)); left:0; right:0; margin-inline:auto;
   width:var(--isl-w); height:var(--isl-h); border-radius:var(--isl-r);
   overflow:hidden; contain:layout paint style; isolation:isolate; cursor:pointer;
@@ -36,9 +36,9 @@
 
 .isl[data-glow="off"]{ --glow:0,0,0; }
 
-.isl[data-style="glass"]{ --bg:rgba(8,20,14,.5); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); }
+.isl[data-style="glass"]{ --bg:rgba(20,16,8,.5); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); }
 
-.isl[data-style="theme"]{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #040c08; }
+.isl[data-style="theme"]{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #0c0904; }
 
 .isl:focus-visible{ outline:2px solid #ffcb3d; outline-offset:3px; }
 
@@ -108,7 +108,7 @@
 
 .isl-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-.isl-scrim{ position:fixed; inset:0; z-index:135; background:rgba(2,8,5,.4); opacity:0; pointer-events:none; transition:opacity .5s ease; touch-action:none; }
+.isl-scrim{ position:fixed; inset:0; z-index:135; background:rgba(8,6,2,.4); opacity:0; pointer-events:none; transition:opacity .5s ease; touch-action:none; }
 
 .isl-scrim.on{ opacity:1; pointer-events:auto; }
 /* ---------- لایه‌ی هر حالت: عرض ثابت و وسط‌چین؛ فقط ظاهر و ناپدید می‌شود ---------- */
@@ -731,7 +731,7 @@ html[dir="ltr"] .isl-back svg{ transform:none; }
 /* ---------- حباب کناری (صفحه‌ی بعدی، کوچک، سمت راست قرص) ---------- */
 
 .isl-sat{
-  --ac:255,203,61; --k:1; --ch:36px; --isl-top:10px; --sky:70,88,205; --glow:var(--crimson-rgb); --bg:#040c08;
+  --ac:255,203,61; --k:1; --ch:36px; --isl-top:10px; --sky:70,88,205; --glow:var(--crimson-rgb); --bg:#0c0904;
   position:fixed; z-index:140; top:calc(var(--isl-top) + env(safe-area-inset-top, 0px)); left:50%; width:var(--ch); height:var(--ch); border-radius:50%;
   display:grid; place-items:center; contain:layout paint style; isolation:isolate; cursor:pointer; touch-action:manipulation;
   background:radial-gradient(130% 150% at 50% -42%, rgba(var(--glow),.4), transparent 62%), linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 46%), var(--bg);
@@ -746,9 +746,9 @@ html[dir="ltr"] .isl-back svg{ transform:none; }
 
 .isl-sat[data-glow="off"]{ --glow:0,0,0; }
 
-.isl-sat[data-style="glass"]{ --bg:rgba(8,20,14,.5); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); }
+.isl-sat[data-style="glass"]{ --bg:rgba(20,16,8,.5); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); }
 
-.isl-sat[data-style="theme"]{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #040c08; }
+.isl-sat[data-style="theme"]{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #0c0904; }
 
 .isl-sat.on{ opacity:1; scale:1; pointer-events:auto; }
 
@@ -942,13 +942,13 @@ html.kzm-bodyzoom .isl, html.kzm-bodyzoom .isl-scrim{ zoom:var(--kzm-inv, 1); }
 
 .ipl-wrap{ position:fixed; inset:0; z-index:138; pointer-events:none; font-family:'Vazirmatn', system-ui, Tahoma, sans-serif; opacity:.01; }
 /* پرده‌ی پشت: یک رنگ ساده (بدون گرادیان تمام‌صفحه تا روی گوشی‌های ضعیف لگ نکند) */
-.ipl-wrap::before{ content:''; position:absolute; inset:0; background:rgba(3,10,7,.78); }
+.ipl-wrap::before{ content:''; position:absolute; inset:0; background:rgba(10,7,3,.78); }
 .ipl-wrap.open{ opacity:1; transition:opacity .2s ease; }
 .ipl-wrap.closing{ opacity:0; transition:opacity .18s ease .06s; pointer-events:none; }
 .ipl-wrap.tap{ pointer-events:auto; }
 
 .ipl{
-  --ac:255,203,61; --bg:#050e09;
+  --ac:255,203,61; --bg:#0e0b05;
   position:absolute; left:50%; translate:-50% 0; width:var(--pw); height:var(--ch); box-sizing:border-box;
   display:flex; align-items:center; gap:calc(9px * var(--k)); padding-inline:calc(4px * var(--k)) calc(16px * var(--k));
   border-radius:calc(var(--ch) / 2); color:#fff4d6; line-height:1.4; text-align:start; white-space:nowrap;
@@ -958,8 +958,8 @@ html.kzm-bodyzoom .isl, html.kzm-bodyzoom .isl-scrim{ zoom:var(--kzm-inv, 1); }
   cursor:pointer; outline:none; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
   transition:scale .14s ease-out;
 }
-.ipl-wrap[data-style="theme"] .ipl{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #050e09; }
-.ipl-wrap[data-style="glass"] .ipl{ --bg:rgba(8,20,14,.86); }
+.ipl-wrap[data-style="theme"] .ipl{ --bg:linear-gradient(rgba(var(--crimson-rgb),.32), rgba(var(--crimson-rgb),.32)), #0e0b05; }
+.ipl-wrap[data-style="glass"] .ipl{ --bg:rgba(20,16,8,.86); }
 .ipl .isl-ring{ width:calc(28px * var(--k)); height:calc(28px * var(--k)); background:rgba(var(--ac),.13); box-shadow:none; transition:none; }
 .ipl .isl-ring .tr{ stroke:rgba(255,255,255,.1); }
 .ipl .isl-ring .pg{ transition:none; }                      /* حلقه‌های پیشرفت بدون انیمیشن SVG (سنگین‌ترین بخش بود) */

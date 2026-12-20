@@ -8,7 +8,7 @@ html[data-theme="amber"], html[data-theme="amber"] body, html[data-theme="amber"
 html[data-theme="onyx"], html[data-theme="onyx"] body, html[data-theme="onyx"] body[class]{ --void:#09090b; --void-2:#141418; --crimson:#6b7280; --crimson-rgb:107,114,128; --crimson-bright:#9ca3af; }
 /* روز / شب */
 html[data-mode="light"], html[data-mode="light"] body, html[data-mode="light"] body[class]{ --void:#f6f1e3; --void-2:#efe9d8;
-  --parchment:#18261e; --parchment-dim:#56665c;
+  --parchment:#261c0f; --parchment-dim:#66583f;
   --gold:#9a6700; --gold-soft:#855900; --gold-bright:#a86f00;
   --line:rgba(154,103,0,.30);
   --ember:#c9941a; --ember-soft:#c9941a66; }
