@@ -105,6 +105,16 @@
     else commitMode(mode, save, quiet);
   }
 
+  /* مهاجرت یک‌باره: پیش‌فرض سایت «کهربایی» شد. کسی که تا حالا تم پیش‌فرضِ قدیمی (زمرد/حرم/بدون انتخاب) ذخیره داشته،
+     یک بار به کهربایی برمی‌گردد؛ انتخاب‌های دیگر (یاقوت، یاقوت کبود و ...) دست‌نخورده می‌مانند. بعد از آن هر انتخابی محترم است. */
+  try{
+    if(LS.get('kazemiuon-theme-ver') !== '2'){
+      var oldTheme = LS.get('kazemiuon-theme');
+      if(!oldTheme || oldTheme === 'emerald' || oldTheme === 'default' || oldTheme === 'haram') LS.set('kazemiuon-theme', 'amber');
+      LS.set('kazemiuon-theme-ver', '2');
+    }
+  }catch(e){}
+
   /* اجرای اول (همین لحظه در <head>): قبل از اولین رسم، بدون چشمک */
   applyTheme(LS.get('kazemiuon-theme'), false);
   applyMode(LS.get('kazemiuon-mode'), false, false, true);
