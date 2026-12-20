@@ -29,7 +29,7 @@
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="logo.jpg">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e9b62">
+<meta name="theme-color" content="#d98a0b">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,11 +38,11 @@
 
 <style>
   :root{
-    --void:#071710;
-    --void-2:#0e2419;
-    --crimson:#0e9b62;
-    --crimson-rgb:14,155,98;
-    --crimson-bright:#22c17f;
+    --void:#1a1205;
+    --void-2:#271b08;
+    --crimson:#d98a0b;
+    --crimson-rgb:217,138,11;
+    --crimson-bright:#f5a623;
     --gold:#ffcb3d;
     --gold-soft:#d1a52a;
     --gold-dim:#8a6e1e;
@@ -122,7 +122,7 @@
     background:#000000;
   }
   body.theme-light{
-    --void:#04120a; --void-2:#071c11;
+    --void:#120d04; --void-2:#1c1407;
     --crimson:#39ff14; --crimson-rgb:57,255,20; --crimson-bright:#7dffb0;
     --gold:#b6ff2e; --gold-soft:#7fd11a; --gold-dim:#4a7a1e;
     --parchment:#e9ffee; --parchment-dim:#8fc79f;
@@ -808,7 +808,7 @@
   .download-btn .dl-icon{ width:14px; height:14px; }
   .download-btn.loading .dl-icon{ animation:dl-spin 0.9s linear infinite; }
   @keyframes dl-spin{ to{ transform:rotate(360deg); } }
-  .download-btn.done{ border-color:var(--crimson-bright); color:var(--crimson-bright); background:rgba(34,193,127,0.12); }
+  .download-btn.done{ border-color:var(--crimson-bright); color:var(--crimson-bright); background:rgba(245,166,35,0.12); }
   .download-btn.loading{ border-color:rgba(255,90,90,0.55); color:#ff8a8a; cursor:pointer; }
   .download-btn.loading:hover{ background:rgba(255,90,90,0.14); }
   .download-btn .dl-icon-cancel{ display:none; }
@@ -1072,7 +1072,7 @@
   position:fixed; top:14px; left:14px; z-index:65;
   display:inline-flex; align-items:center; gap:7px; height:30px; padding-inline:4px 12px; border-radius:999px;
   border:1px solid rgba(255,203,61,0.4); color:var(--parchment,#f4e8d0); font-size:11.5px; font-weight:800; line-height:1; white-space:nowrap;
-  background:linear-gradient(135deg, rgba(255,203,61,0.16), rgba(255,203,61,0.03)), var(--void-2, #0a1d14);
+  background:linear-gradient(135deg, rgba(255,203,61,0.16), rgba(255,203,61,0.03)), var(--void-2, #1d160a);
   box-shadow:0 6px 14px -6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
   transition:transform .2s ease, border-color .25s ease, box-shadow .25s ease;
   -webkit-tap-highlight-color:transparent;
@@ -1090,7 +1090,7 @@ html.kzm-bodyzoom .kzm-menu-btn, html.kzm-bodyzoom .kzm-overlay{ zoom:var(--kzm-
 /* پرده‌ی پشت و کارت تنظیمات */
 .kzm-overlay{
   position:fixed; inset:0; z-index:400; display:flex; justify-content:center; align-items:flex-start; padding:14px;
-  background:rgba(3,10,7,0.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  background:rgba(10,7,3,0.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease;
   font-family:'Vazirmatn', sans-serif; color:var(--parchment,#f4e8d0);
 }
@@ -1100,7 +1100,7 @@ html.kzm-bodyzoom .kzm-menu-btn, html.kzm-bodyzoom .kzm-overlay{ zoom:var(--kzm-
   border:1px solid rgba(255,203,61,0.36);
   background:
     radial-gradient(110% 55% at 50% 0%, rgba(255,203,61,0.18), transparent 62%),
-    linear-gradient(180deg, var(--void-2, #112d1f), var(--void, #06120c));
+    linear-gradient(180deg, var(--void-2, #2d2311), var(--void, #120d03));
   box-shadow:0 26px 60px -12px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.09);
   transform:translateY(-16px) scale(.96); transition:transform .3s cubic-bezier(.2,1.1,.3,1);
 }
@@ -1125,7 +1125,7 @@ html.kzm-bodyzoom .kzm-menu-btn, html.kzm-bodyzoom .kzm-overlay{ zoom:var(--kzm-
 .kzm-langs button{
   appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; position:relative;
   display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 4px 9px; border-radius:16px;
-  border:1px solid rgba(255,203,61,0.2); background:rgba(4,14,9,0.55); color:rgba(244,232,208,0.78);
+  border:1px solid rgba(255,203,61,0.2); background:rgba(14,10,4,0.55); color:rgba(244,232,208,0.78);
   transition:background .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease;
 }
 .kzm-langs button:active{ transform:scale(.96); }
@@ -1145,7 +1145,7 @@ html.kzm-bodyzoom .kzm-menu-btn, html.kzm-bodyzoom .kzm-overlay{ zoom:var(--kzm-
 .kzm-themes button{
   appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; position:relative;
   display:flex; flex-direction:column; align-items:center; gap:6px; padding:9px 4px 8px; border-radius:14px;
-  border:1px solid rgba(255,203,61,0.2); background:rgba(4,14,9,0.45); color:rgba(244,232,208,0.78);
+  border:1px solid rgba(255,203,61,0.2); background:rgba(14,10,4,0.45); color:rgba(244,232,208,0.78);
   transition:background .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease;
 }
 .kzm-themes button:active{ transform:scale(.96); }
@@ -1160,8 +1160,8 @@ html.kzm-bodyzoom .kzm-menu-btn, html.kzm-bodyzoom .kzm-overlay{ zoom:var(--kzm-
 .kzm-range::-webkit-slider-runnable-track{ height:6px; border-radius:999px; background:linear-gradient(90deg, #e9aa1c, var(--gold) var(--p), rgba(255,255,255,0.14) var(--p)); }
 .kzm-range::-moz-range-track{ height:6px; border-radius:999px; background:rgba(255,255,255,0.14); }
 .kzm-range::-moz-range-progress{ height:6px; border-radius:999px; background:linear-gradient(90deg, #e9aa1c, var(--gold)); }
-.kzm-range::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b8, var(--gold) 60%, #e9aa1c); border:2px solid #07170f; box-shadow:0 0 0 1px rgba(255,203,61,0.7), 0 3px 10px rgba(0,0,0,0.55); }
-.kzm-range::-moz-range-thumb{ width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b8, var(--gold) 60%, #e9aa1c); border:2px solid #07170f; box-shadow:0 0 0 1px rgba(255,203,61,0.7), 0 3px 10px rgba(0,0,0,0.55); }
+.kzm-range::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b8, var(--gold) 60%, #e9aa1c); border:2px solid #171107; box-shadow:0 0 0 1px rgba(255,203,61,0.7), 0 3px 10px rgba(0,0,0,0.55); }
+.kzm-range::-moz-range-thumb{ width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff1b8, var(--gold) 60%, #e9aa1c); border:2px solid #171107; box-shadow:0 0 0 1px rgba(255,203,61,0.7), 0 3px 10px rgba(0,0,0,0.55); }
 .kzm-range:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:8px; }
 
 /* صدا / نصب / دانلود / راهنما: کاشی‌های ردیفی */

@@ -78,7 +78,7 @@
     if(m && bg) m.setAttribute('content', bg);
   }
   function applyTheme(name, save){
-    if(!THEME_BG[name]) name = 'emerald';
+    if(!THEME_BG[name]) name = 'amber';
     root.setAttribute('data-theme', name);
     setMeta();
     if(sr) [].forEach.call(sr.querySelectorAll('.lg-sw'), function(b){ b.setAttribute('aria-checked', String(b.getAttribute('data-theme') === name)); });
