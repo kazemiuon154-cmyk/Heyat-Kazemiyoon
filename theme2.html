@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>هیئت کاظمیون خرم‌آباد</title>
 <meta name="description" content="کانال رسمی هیئت کاظمیون خرم‌آباد؛ مجالس عزاداری هر سه‌شنبه ساعت ۲۱ در مسجد حضرت قائم (عج)، قاضی‌آباد.">
-<meta name="theme-color" content="#080b14">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#080b14">
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1850,6 +1850,214 @@ html.tsw *{animation-play-state:paused!important}
 .sp-sec .rotb .r2{display:none}.sp-sec .rotb[aria-pressed="true"] .r1{display:none}.sp-sec .rotb[aria-pressed="true"] .r2{display:inline}
 .sp-sec .rotb svg{width:20px;height:20px}
 
+/* v13: فرم پیشنهاد، حالت مراسم */
+.fb-f{display:block;width:100%;margin:.6em 0 0;padding:.7em .9em;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font:inherit;font-size:.9em;resize:vertical}
+.fb-f:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.uvq13-qr .sc:disabled{opacity:.45;cursor:not-allowed}
+.cer{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#1b1409,#05060a 70%);color:#f6ecd8;text-align:center;overflow:auto}
+.cer[hidden]{display:none}
+.cer-x{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:inherit}
+.cer-x svg{width:22px;height:22px}
+.cer-in{display:grid;gap:clamp(12px,3vh,28px);justify-items:center;width:min(100%,900px)}
+.cer-clock{margin:0;font-weight:800;font-size:clamp(4rem,22vmin,12rem);line-height:1;letter-spacing:.02em;color:#e8c27a;font-variant-numeric:tabular-nums}
+.cer-date{margin:0;font-size:clamp(1rem,3.4vmin,1.8rem);opacity:.85}
+.cer-next{display:grid;gap:6px;padding:clamp(12px,2.4vmin,22px) clamp(18px,4vmin,40px);border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(232,194,122,.25)}
+.cer-k{margin:0;font-size:clamp(.8rem,2.2vmin,1.1rem);color:#e8c27a;font-weight:700}
+.cer-t{margin:0;font-size:clamp(1.2rem,4.4vmin,2.4rem);font-weight:800}
+.cer-cd{margin:0;font-size:clamp(1.4rem,5vmin,2.8rem);font-variant-numeric:tabular-nums;opacity:.9}
+.cer-z{display:grid;gap:4px;justify-items:center;width:clamp(150px,30vmin,260px);aspect-ratio:1;align-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ab55,#8a5f12);color:#1a1205;border:4px solid rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.cer-z:active{transform:scale(.95)}
+.cer-zn{font-size:clamp(2.4rem,9vmin,5rem);font-weight:800;line-height:1}
+.cer-zt{font-size:clamp(.8rem,2.2vmin,1.1rem);font-weight:700;padding-inline:12px}
+.cer-z small{font-size:clamp(.65rem,1.6vmin,.85rem);opacity:.75}
+html.cer-on{overflow:hidden}
+@media (orientation:landscape) and (max-height:520px){.cer-in{grid-template-columns:1fr 1fr;align-items:center}.cer-clock{grid-column:1/-1;font-size:24vh}.cer-date{grid-column:1/-1}.cer-z{width:30vh}}
+.uvq13-qr ol[hidden]{display:none}
+.cer-clock{font-variant-numeric:normal!important;letter-spacing:0!important;font-size:clamp(3.5rem,17vmin,10rem)!important}
+.cer-cd{font-variant-numeric:normal!important}
+
+/* v14: ساعت شهرها */
+.zc-l{list-style:none;margin:0;padding:clamp(12px,4vw,20px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-radius:26px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.zc-l li{display:grid;justify-items:center;gap:3px;min-width:0}
+.zc-d{--ink:var(--text);position:relative;width:clamp(62px,21vw,96px);aspect-ratio:1;margin-bottom:8px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#fffdf7,#ece5d6);color:#1a2a44;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 70%,#7a6a45),0 10px 18px -10px rgba(0,0,0,.5),inset 0 3px 6px rgba(0,0,0,.1);transition:background .6s}
+.zc-d i{display:none}
+.zc-d::before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(from -1.3deg,currentColor 0 2.6deg,transparent 2.6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 82%,#000 83%);mask:radial-gradient(circle,transparent 82%,#000 83%)}
+.zc-d b{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:9px;background:currentColor}
+.zc-h{width:4px;height:26%;margin-left:-2px}.zc-m{width:2.5px;height:38%;margin-left:-1.25px}
+.zc-d::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--gold)}
+.zc-l li.nt .zc-d{background:radial-gradient(circle at 50% 32%,#2d4468,#1a2a44);color:#f4efe3}
+.zc-n{font-weight:800;font-size:.88rem}
+.zc-g{font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums;opacity:.9}
+.zc-o{font-size:.68rem;color:var(--mute);line-height:1.5}
+@media (max-width:380px){.zc-o{font-size:.62rem}}
+/* هوا */
+.cw{position:relative;overflow:hidden;margin-top:14px;padding:1.3em 1.4em;border-radius:26px;color:#fff;background:linear-gradient(160deg,#1f5fb4,#1a3552);box-shadow:0 22px 50px -30px #0071e3}
+.cw[hidden]{display:none}
+.cw-sky{position:absolute;inset:0;overflow:hidden;opacity:.7;pointer-events:none}
+.cw-sky i{position:absolute;inset-inline-end:-1em;top:2em;width:7em;height:2em;border-radius:999px;background:rgba(255,255,255,.25);filter:blur(4px)}
+.cw-sky i+i{inset-inline-end:5em;top:4.2em;width:5em}
+.cw-sky b{display:none;position:absolute;left:calc(52% + var(--i)*6%);top:6em;width:1px;height:1.2em;background:linear-gradient(transparent,rgba(255,255,255,.7));transform:rotate(12deg)}
+.cw.rain .cw-sky b{display:block}
+.cw.zv .cw-sky i{animation:cw-c 8s ease-in-out infinite alternate}.cw.zv .cw-sky i+i{animation-direction:alternate-reverse}
+.cw.zv.rain .cw-sky b{animation:cw-r .9s linear infinite;animation-delay:calc(var(--i)*-.11s)}
+@keyframes cw-c{to{transform:translateX(-2em)}}@keyframes cw-r{to{transform:translate(-.5em,4em) rotate(12deg);opacity:0}}
+.cw header,.cw strong,.cw p,.cw footer{position:relative}
+.cw header{display:flex;justify-content:space-between;font-weight:700}.cw small{opacity:.65}
+.cw strong{display:block;margin:.2em 0 0;font-size:3.6rem;font-weight:300;line-height:1.2}
+.cw p{margin:0 0 1.1em;font-size:.85rem;opacity:.8}
+.cw footer{display:flex;border-top:1px solid rgba(255,255,255,.2);padding-top:.9em}
+.cw footer span{flex:1;font-size:.78rem;opacity:.75}.cw footer b{display:block;margin-top:.3em;font-size:1.15rem;opacity:1}
+/* نمای فهرستی / کارتی */
+.vw-row{display:flex;justify-content:center;margin:18px 0 0}
+.uvr03-vw{--c1:var(--gold);--fg:var(--text);position:relative;display:inline-flex;align-items:center;gap:.8em;cursor:pointer;user-select:none;font-weight:600;-webkit-tap-highlight-color:transparent}
+.uvr03-vw input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.vw-bt{display:grid;place-items:center;flex:none;width:2.9em;height:2.9em;border-radius:.85em;background:color-mix(in srgb,var(--fg) 8%,transparent);transition:background .3s,scale .35s cubic-bezier(.34,1.3,.64,1)}
+.vw-g{position:relative;width:1.3em;height:1.3em}
+.vw-g i{position:absolute;width:.56em;height:.56em;border-radius:.15em;background:var(--fg);transition:left .5s cubic-bezier(.34,1.3,.64,1),top .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1),height .5s cubic-bezier(.34,1.3,.64,1),border-radius .4s,background .3s}
+.vw-g i:nth-child(1){left:0;top:0}.vw-g i:nth-child(2){left:.74em;top:0}.vw-g i:nth-child(3){left:0;top:.74em}.vw-g i:nth-child(4){left:.74em;top:.74em}
+.vw-tx{display:grid;overflow:hidden;line-height:1.5}
+.vw-tx i{grid-area:1/1;font-style:normal;white-space:nowrap;transition:translate .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+.vw-on{translate:0 100%;opacity:0}
+.uvr03-vw input:checked ~ .vw-tx .vw-off{translate:0 -100%;opacity:0}.uvr03-vw input:checked ~ .vw-tx .vw-on{translate:0 0;opacity:1}
+.uvr03-vw:active .vw-bt{scale:.9}
+.uvr03-vw input:checked ~ .vw-bt{background:color-mix(in srgb,var(--c1) 22%,transparent)}
+.uvr03-vw input:checked ~ .vw-bt i{height:.22em;border-radius:.11em;background:var(--c1)}
+.uvr03-vw input:checked ~ .vw-bt i:nth-child(1){left:0;top:.1em;width:1.3em}
+.uvr03-vw input:checked ~ .vw-bt i:nth-child(2){left:0;top:.54em;width:1.3em}
+.uvr03-vw input:checked ~ .vw-bt i:nth-child(3){left:0;top:.98em;width:.7em}
+.uvr03-vw input:checked ~ .vw-bt i:nth-child(4){left:.5em;top:.98em;width:.8em}
+.uvr03-vw input:focus-visible ~ .vw-bt{outline:2px solid var(--gold);outline-offset:3px}
+.fan.lst{flex-direction:column;align-items:stretch;gap:10px;max-width:440px;padding-bottom:6px}
+.fan.lst .fan-card{flex:none;max-width:none;aspect-ratio:auto;height:78px;margin:0;border-radius:20px;transform:none!important;text-align:start}
+.fan.lst .fan-card .lbl{inset:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:18px}
+.fan.lst .fan-card .lbl small{margin:0;order:2}
+.fan.lst .fan-card .lbl b{font-size:1rem}
+/* شرکت در مجلس */
+.uvr04-yn{--h1:#30d158;--h2:#ff3b30;--ink:var(--text);--pap:var(--panel);border:0;margin:18px auto 0;padding:0;min-width:0;max-width:100%;text-align:center}
+.uvr04-yn legend{float:none;padding:0;margin:0 auto .8em;width:100%;font-weight:800;font-size:1.02rem}
+.yn-rw{display:flex;justify-content:center;gap:1em;padding:0 0 .4em}
+.uvr04-yn label{cursor:pointer;--h:var(--h1)}.uvr04-yn label+label{--h:var(--h2)}
+.uvr04-yn input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.yn-bk{display:grid;place-items:center;align-content:center;gap:.05em;width:5.6em;height:5.2em;border:2px solid var(--ink);border-radius:.8em;font-size:1.2rem;font-weight:900;line-height:1.2;color:#000;background:var(--h);box-shadow:.2em .2em 0 var(--ink);transition:translate .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s,scale .4s cubic-bezier(.3,1.6,.5,1)}
+.yn-bk svg{width:1.1em;height:1.1em;stroke-width:3.6}
+.uvr04-yn label:hover .yn-bk{translate:-.06em -.06em;box-shadow:.26em .26em 0 var(--ink)}
+.uvr04-yn label:active .yn-bk{translate:.1em .1em;box-shadow:.1em .1em 0 var(--ink)}
+.uvr04-yn:has(input:checked) input:not(:checked) + .yn-bk{background:var(--pap);color:var(--ink);scale:.93}
+.uvr04-yn input:checked + .yn-bk{translate:.2em .2em;box-shadow:0 0 0 var(--ink)}
+.uvr04-yn input:checked + .yn-bk svg{animation:yn-p .6s}
+.uvr04-yn input:focus-visible + .yn-bk{outline:3px solid var(--gold);outline-offset:.2em}
+.yn-n{margin:.4em 0 0;font-size:.78rem;color:var(--mute)}
+.yn-n[hidden]{display:none}
+@keyframes yn-p{0%{scale:.3;rotate:-40deg}45%{scale:1.3;rotate:14deg}70%{scale:.92;rotate:-6deg}100%{scale:1;rotate:0}}
+@media (prefers-reduced-motion:reduce){.zc-d,.vw-bt,.vw-g i,.yn-bk,.cw *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* حالت مراسم: طراحی تازه */
+.cer{background:radial-gradient(90% 70% at 50% 28%,#2a1d0b 0%,#0d0a07 55%,#040405 100%)}
+.cer::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle at 50% 30%,transparent 0 64px,rgba(232,194,122,.045) 64px 65px)}
+.cer-in{position:relative;gap:clamp(14px,3.4vh,30px)}
+.cer-ring{padding:.08em .55em .16em;border-radius:999px;border:1px solid rgba(232,194,122,.38);background:linear-gradient(180deg,rgba(232,194,122,.13),rgba(232,194,122,.02));box-shadow:0 0 90px -24px rgba(232,194,122,.55),inset 0 0 36px rgba(232,194,122,.08)}
+.cer-clock{font-weight:800;font-size:clamp(3.4rem,15vmin,9rem)!important;line-height:1.25;background:linear-gradient(180deg,#fff4d6 8%,#e8c27a 52%,#b4832f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(232,194,122,.35))}
+.cer-date{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0;padding:.45em 1.3em;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(232,194,122,.2);font-size:clamp(.95rem,2.8vmin,1.5rem)}
+.cer-date b{color:#f3d594;font-weight:800}
+.cer-date i{width:7px;height:7px;background:#e8c27a;transform:rotate(45deg);flex:none}
+.cer-date span{opacity:.88}
+.cer-next{gap:4px;width:min(92%,430px);padding:clamp(10px,1.8vmin,16px) clamp(16px,3vmin,28px);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(232,194,122,.2)}
+.cer-k{font-size:clamp(.7rem,1.8vmin,.9rem)!important;letter-spacing:.04em}
+.cer-t{font-size:clamp(1rem,3vmin,1.5rem)!important}
+.cer-cd{font-size:clamp(1.1rem,3.4vmin,1.8rem)!important;color:#f3d594}
+@media (orientation:landscape) and (max-height:520px){.cer-ring{grid-column:1/-1}.cer-clock{font-size:22vh!important}}
+.cw strong,.cw footer b{direction:ltr;unicode-bidi:isolate;text-align:start}
+
+/* v15: رفع لگ باز شدن کارت‌ها */
+.modal .back{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,10,18,.66)}
+.modal .x{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.22)}
+.modal .panel{will-change:transform;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.grain{mix-blend-mode:normal;opacity:.09}
+.fan-card .lbl small{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.24)}
+.fan-card{will-change:transform;box-shadow:0 1px 2px rgba(0,0,0,.14),0 18px 34px -16px rgba(0,0,0,.5)}
+.fan.lst .fan-card{will-change:auto}
+/* جمع‌شدن سایدبار */
+.sb-min{display:none;border:0;background:none;font:inherit;cursor:pointer}
+@media (min-width:1100px){.sb-min{display:flex}}
+html.sbmin .sb-min svg{transform:scaleX(-1)}
+@media (min-width:1100px){
+  html.sbmin{--sbw:72px}
+  html.sbmin .ksb{padding-inline:10px}
+  html.sbmin .sb-brand{justify-content:center;padding:2px 0 12px}
+  html.sbmin .sb-bt,html.sbmin .sb-i span{display:none}
+  html.sbmin .sb-i{justify-content:center;padding:0;height:46px}
+  html.sbmin .sb-i.on::before{top:26%;bottom:26%}
+}
+/* ساعت حالت مراسم: آنالوگ + دیجیتال */
+.cer-dial{position:relative;width:clamp(150px,36vmin,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(232,194,122,.14),rgba(232,194,122,.03) 62%,transparent 70%);border:1.5px solid rgba(232,194,122,.55);box-shadow:0 0 0 7px rgba(232,194,122,.06),0 0 70px -18px rgba(232,194,122,.6),inset 0 0 40px rgba(232,194,122,.08);color:#e8c27a}
+.cer-dial::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(from -1deg,currentColor 0 2deg,transparent 2deg 30deg);-webkit-mask:radial-gradient(circle,transparent 90%,#000 91%);mask:radial-gradient(circle,transparent 90%,#000 91%)}
+.cer-dial::after{content:"";position:absolute;left:50%;top:50%;width:7%;aspect-ratio:1;margin:-3.5%;border-radius:50%;background:#f3d594;box-shadow:0 0 14px rgba(232,194,122,.8)}
+.cer-dial b{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:9px;background:linear-gradient(#fff4d6,#e8c27a)}
+.cd-h{width:2.6%;height:26%;margin-left:-1.3%}.cd-m{width:1.8%;height:38%;margin-left:-.9%}.cd-s{width:.8%;height:42%;margin-left:-.4%;background:#ff7a59!important}
+.cer-clock{font-weight:700;font-size:clamp(2rem,7.2vmin,4rem)!important;line-height:1.3;letter-spacing:.06em;background:linear-gradient(180deg,#fff4d6 10%,#e8c27a 60%,#c99a43);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.cer-ring{display:none}
+@media (orientation:landscape) and (max-height:520px){.cer-in{grid-template-columns:auto 1fr;justify-items:center}.cer-dial{grid-row:1/4;width:46vh}.cer-clock{font-size:12vh!important}.cer-date,.cer-next{grid-column:2}}
+.cer-dial::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));background:repeating-conic-gradient(from -1deg,#e8c27a 0 2deg,transparent 2deg 30deg)}
+
+/* v16: دکمهٔ جمع/باز شدن سایدبار در همهٔ اندازه‌ها */
+.sb-min{display:flex}
+@media (max-width:1099px){
+  html.sbmax{--sbw:240px}
+  html.sbmax .ksb{padding-inline:12px}
+  html.sbmax .sb-brand{justify-content:flex-start;padding:0}
+  html.sbmax .sb-bt{display:grid}
+  html.sbmax .sb-i span{display:block}
+  html.sbmax .sb-i{justify-content:flex-start;padding:0 12px;height:44px}
+  html.sbmax .sb-i.on::before{top:24%;bottom:24%}
+  html.sbmax .sb-min svg{transform:scaleX(-1)}
+}
+@media (max-width:1099px){html:not(.sbmax) .sb-min svg{transform:none}}
+.zc-l{grid-template-columns:repeat(2,1fr);max-width:420px;margin-inline:auto}
+
+/* v17: عملکرد — بدون بلور سنگین روی لکه‌های متحرک؛ توقف انیمیشن‌های بی‌پایان هنگام اسکرول */
+.lg-blobs{filter:none!important;will-change:auto}
+.lg-blobs i{will-change:transform}
+html.scr .lg-blobs i,html.scr .bsm-t,html.scr .uv-oab .in,html.scr .next-label,html.scr .nx-p,html.scr .cr,html.scr .uvr14-au,html.scr .uvr14-au *{animation-play-state:paused!important}
+
+/* v18: دسترس‌پذیری لمسی و خوانایی روی گوشی/تبلت */
+@media (pointer:coarse){
+  .bn .in a,.bn .x,.uvr01-lnk,.copy,.hm,.xx{position:relative}
+  .bn .x{position:relative}
+  .bn .in a::after,.bn .x::after,.uvr01-lnk::after,.copy::after,.hm::after,.xx::after{content:"";position:absolute;inset:-11px -9px}
+}
+#times .h p{font-size:11px}
+.fan-card .lbl small{font-size:11px}
+.wd{font-size:10.5px}
+.zc-o{font-size:.69rem}
+@media (max-width:380px){.zc-o{font-size:.69rem}}
+.sg .bk span{font-size:10.5px}
+@media (pointer:coarse){#siteCpI,#otcIn,input[type=text],input[type=search],input[type=tel],input[type=number],select,textarea{font-size:16px}}
+
+/* v19: برگهٔ نذورات */
+.nz-open{display:block;margin:14px auto 0;padding:.8em 2em;border-radius:999px;font-weight:800;font-size:.95rem;color:#2a1c00;background:linear-gradient(135deg,#f6dc8e,#d9a93f);box-shadow:0 10px 22px -10px rgba(217,169,63,.85);cursor:pointer;border:0;transition:transform .15s}
+.nz-open:active{transform:scale(.96)}
+.nz-open:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nz-mid{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:.9em 0 .4em;text-align:start}
+.nz-cc{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;width:92px;height:60px;padding:6px 8px;box-sizing:border-box;border-radius:9px;color:#fff;background:linear-gradient(135deg,#0f172a,#334155 55%,#8a5f12);box-shadow:0 8px 14px -8px rgba(0,0,0,.6)}
+.nz-cc span{font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.nz-chip{position:absolute;inset-inline-start:8px;top:9px;width:16px;height:12px;border-radius:3px;background:linear-gradient(135deg,#fde68a,#d97706)}
+.nz-rows{margin:0;display:grid;font-size:.82rem}
+.nz-rows div{display:flex;flex-direction:column;gap:1px;padding:5px 0;border-bottom:1px solid var(--line)}
+.nz-rows div:last-child{border:0}
+.nz-rows dt{color:var(--mute);font-size:.72rem}.nz-rows dd{margin:0;font-weight:700}
+.nz-cf{display:flex;align-items:center;gap:10px;margin:.8em 0 .2em;text-align:start}
+.nz-bio{flex:none;width:34px;height:34px;color:var(--mute)}
+.nz-bio svg{width:100%;height:100%;stroke:currentColor}
+.nz-bio .ci,.nz-bio .ck{stroke:#30d158;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s}
+.nz-bio .ck{transition-delay:.2s}
+.nz-msg{flex:1;display:grid;margin:0;font-size:.85rem;font-weight:700}
+.nz-msg span{grid-area:1/1;transition:opacity .2s}
+.nz-msg .m1{opacity:0;color:#22a84a}
+#nzBox.done .nz-msg .m0{opacity:0}#nzBox.done .nz-msg .m1{opacity:1}
+#nzBox.done .nz-bio .ci,#nzBox.done .nz-bio .ck{stroke-dashoffset:0}
+#nzBox.done .nz-bio{color:#30d158}
+.nz-cc span{direction:ltr;unicode-bidi:isolate}
+.zoff,.zoff *{animation-play-state:paused!important}
+
 </style>
 
 
@@ -1860,7 +2068,7 @@ html.tsw *{animation-play-state:paused!important}
 
 <div class="uv-oab closed" id="oab"><div class="bn" aria-hidden="true"><div class="in"><span class="tg">مناسبت</span><span class="tx" id="oabT"></span><a href="#today">تقویم</a><button type="button" class="x" aria-label="بستن اعلان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>
 
-<nav class="ksb" id="sb" aria-label="منوی کناری"><a class="sb-brand" href="#top"><img id="sbLogo" alt="" width="46" height="46"><span class="sb-bt"><b>هیئت کاظمیون</b><small>خرم‌آباد</small></span></a><div class="sb-nav"><a class="sb-i" href="#today" data-s="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>امروز</span></a><a class="sb-i" href="#program" data-s="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>برنامه</span></a><a class="sb-i" href="#place" data-s="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>مسجد قائم</span></a><a class="sb-i" href="#zekr" data-s="zekr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><circle cx="18.3" cy="8" r="1.8"/><circle cx="18.3" cy="15.5" r="1.8"/><circle cx="12" cy="19.5" r="1.8"/><circle cx="5.7" cy="15.5" r="1.8"/><circle cx="5.7" cy="8" r="1.8"/></svg><span>ذکر روز</span></a><a class="sb-i" href="#contact" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>ارتباط</span></a><a class="sb-i" href="#nazr" data-s="nazr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>نذورات</span></a></div><div class="sb-bot"><button type="button" class="sb-i" id="sbSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>تنظیمات</span></button><a class="sb-i" id="sbV1" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>تم قبلی</span></a></div></nav>
+<nav class="ksb" id="sb" aria-label="منوی کناری"><a class="sb-brand" href="#top"><img id="sbLogo" alt="" width="46" height="46"><span class="sb-bt"><b>هیئت کاظمیون</b><small>خرم‌آباد</small></span></a><div class="sb-nav"><a class="sb-i" href="#today" data-s="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>امروز</span></a><a class="sb-i" href="#program" data-s="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>برنامه</span></a><a class="sb-i" href="#place" data-s="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>مسجد قائم</span></a><a class="sb-i" href="#zekr" data-s="zekr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><circle cx="18.3" cy="8" r="1.8"/><circle cx="18.3" cy="15.5" r="1.8"/><circle cx="12" cy="19.5" r="1.8"/><circle cx="5.7" cy="15.5" r="1.8"/><circle cx="5.7" cy="8" r="1.8"/></svg><span>ذکر روز</span></a><a class="sb-i" href="#contact" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>ارتباط</span></a><a class="sb-i" href="#nazr" data-s="nazr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>نذورات</span></a></div><div class="sb-bot"><button type="button" class="sb-i sb-min" id="sbMin" aria-label="جمع کردن منوی کناری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg><span>جمع کردن منو</span></button><button type="button" class="sb-i" id="sbSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>تنظیمات</span></button><a class="sb-i" id="sbV1" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>تم قبلی</span></a></div></nav>
 <aside class="kdk" id="dk" aria-label="خلاصهٔ امروز"><p class="dk-h">امروز</p><div class="dk-c"><b id="dkDay"></b><small id="dkDate"></small><p id="dkOcc"></p></div><div class="dk-c"><small>اذان بعدی</small><b id="dkAdhan"></b></div><div class="dk-c"><small>مراسم بعدی</small><b id="dkNext"></b><p id="dkNextW"></p><div class="dk-cd" id="dkCd" dir="ltr"></div></div><div class="dk-c dk-z"><small>ذکر امروز</small><div class="dk-zr"><b id="dkZn"></b><span id="dkZt"></span></div><button type="button" id="dkZp">یک ذکر بشمار</button></div></aside>
 <header class="bar" id="top">
   <a class="brand" href="#top" aria-label="هیئت کاظمیون خرم‌آباد">
@@ -1944,11 +2152,12 @@ html.tsw *{animation-play-state:paused!important}
   </section>
 
   <!-- ===== برنامه ===== -->
+<section class="wrap sec" id="zclk"><header class="sec-h"><h2>ساعت شهرها</h2><p>تهران و کربلا</p></header><div class="zc"><ul class="zc-l"><li data-tz="Asia/Tehran"><span class="zc-d" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><b class="zc-h"></b><b class="zc-m"></b></span><span class="zc-n">تهران</span><span class="zc-g" dir="ltr" data-no-i18n>--:--</span><span class="zc-o" data-no-i18n>&nbsp;</span></li><li data-tz="Asia/Baghdad"><span class="zc-d" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><b class="zc-h"></b><b class="zc-m"></b></span><span class="zc-n">کربلا</span><span class="zc-g" dir="ltr" data-no-i18n>--:--</span><span class="zc-o" data-no-i18n>&nbsp;</span></li></ul></div><article class="cw" id="cw" hidden data-no-i18n><div class="cw-sky" aria-hidden="true"><i></i><i></i><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b></div><header><span id="cwCity"></span><small id="cwNow"></small></header><strong id="cwT"></strong><p id="cwD"></p><footer id="cwF"></footer></article></section>
   <section class="wrap sec" id="program">
     <header class="sec-h"><h2>برنامه‌ی هفتگی</h2><p>همه‌ی مراسم در مسجد حضرت قائم (عج) برگزار می‌شود.</p></header>
     <div class="prog-up"><label class="uvr07-nst" id="nstBox"><input type="checkbox"><span class="hd"><span class="k">برنامه‌های پیش رو</span><span class="tg"><span class="a">نمایش همه</span><span class="b">نمایش کمتر</span></span></span><span class="ls"><span class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span><span class="tx"><b id="nst1T">…</b><span id="nst1S"></span></span><span class="tm" id="nst1M"></span></span><span class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span><span class="tx"><b id="nst2T">…</b><span id="nst2S"></span></span><span class="tm" id="nst2M"></span></span><span class="it"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="tx"><b id="nst3T">…</b><span id="nst3S"></span></span><span class="tm" id="nst3M"></span></span></span></label></div>
     <div class="uvr14-au prog-banner"><i class="gl" aria-hidden="true"></i><span class="tg"><i aria-hidden="true"></i>هر هفته</span><h3 class="hl"><span class="b">سه‌شنبه‌ها، مسجد قائم</span><span class="l" aria-hidden="true">سه‌شنبه‌ها، مسجد قائم</span></h3><p class="sb">مجلس عزاداری ساعت ۲۱ · دعای ندبه جمعه‌ها ساعت ۷ صبح</p></div>
-    <div class="fan" id="fan"></div>
+    <div class="vw-row"><label class="uvr03-vw"><input type="checkbox" role="switch" id="vwSw" aria-label="نمایش فهرستی"><span class="vw-bt" aria-hidden="true"><span class="vw-g"><i></i><i></i><i></i><i></i></span></span><span class="vw-tx" aria-hidden="true"><i class="vw-off">کارتی</i><i class="vw-on">فهرستی</i></span></label></div><div class="fan" id="fan"></div>
     <p class="fan-hint">برای دیدن جزئیات، روی یک کارت بزنید.</p>
   </section>
 
@@ -2020,7 +2229,7 @@ html.tsw *{animation-play-state:paused!important}
       <button type="button" class="uv-kbf" id="payCard" aria-pressed="false" aria-label="برگرداندن کارت"><span class="in"><span class="fr"><span class="br">هیئت کاظمیون</span><span class="ch"></span><svg class="nf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a10 10 0 0 1 0 14M15 3a13.5 13.5 0 0 1 0 18"/></svg><span class="nb">6104 3311 3307 0012</span><span class="nm">مسعود زندیه شیرازی</span><span class="sh"></span></span><span class="bk"><span class="mg"></span><span class="sg"><span>نذورات هیئت</span></span><span class="lg">برای برگرداندن، دوباره بزنید</span></span></span></button>
       <button class="copy big" data-copy="6104331133070012" type="button" dir="ltr">6104 3311 3307 0012</button>
       <button type="button" class="btn gold cp-card" data-copy="6104331133070012"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-1a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h1"/></svg><span>کپی شمارهٔ کارت</span></button><p class="pay-hint">برای برگرداندن کارت، روی آن بزنید.</p>
-      <p class="sub">به نام مسعود زندیه شیرازی</p>
+      <p class="sub">به نام مسعود زندیه شیرازی</p><button type="button" class="nz-open" id="nzOpen">اطلاعات واریز</button>
     </article>
   </section>
 </main>
@@ -2035,7 +2244,10 @@ html.tsw *{animation-play-state:paused!important}
   <p>هیئت کاظمیون خرم‌آباد · قاضی‌آباد، مسجد حضرت قائم (عج)</p>
 </footer>
 
-<div class="spn" id="sp" hidden><div class="sp-back" data-close></div><div class="sp-sheet" role="dialog" aria-modal="true" aria-labelledby="spT"><div class="sp-grab" aria-hidden="true"></div><header><h2 id="spT">تنظیمات</h2><button class="sp-x" type="button" data-close data-autofocus aria-label="بستن تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><section class="sp-sec"><h3>زبان</h3><div class="seg" id="langSeg" role="radiogroup" aria-label="زبان سایت" data-no-i18n><label><input type="radio" name="lang" value="fa"><span>فارسی</span></label><label><input type="radio" name="lang" value="ar"><span>العربية</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div></section><section class="sp-sec"><h3>نمایش</h3><div class="foot-theme"><fieldset class="uv-rth" id="themePick"><legend>نمایش</legend><div class="gr"><label><input type="radio" name="uv-rth" value="light"><span class="pv lt" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم روشن</span></label><label><input type="radio" name="uv-rth" value="dark"><span class="pv dk" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم تیره</span></label><label><input type="radio" name="uv-rth" value="system" checked><span class="pv au" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">مثل دستگاه</span></label></div></fieldset></div><label class="uvr03-row" id="oabSw"><input type="checkbox" role="switch"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="bd"><b>نوار اعلان مناسبت</b><span class="tx" aria-hidden="true"><i class="off">خاموش</i><i class="on">روشن</i></span></span><span class="tr" aria-hidden="true"><span class="th"></span></span></label></section><section class="sp-sec"><h3>اشتراک‌گذاری و داده‌ها</h3><button type="button" class="btn-s rotb" id="rotBtn" hidden aria-pressed="false"><svg class="rp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><svg class="rl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M18 11v2"/></svg><span class="r1">چرخش به حالت افقی</span><span class="r2">بازگشت به حالت عمودی</span></button><a class="btn-s" id="goV1" href="index.html"><span>رفتن به تم قبلی</span></a><button type="button" class="btn-s" data-open-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><span>نمایش QR سایت</span></button><button type="button" class="btn-s dg" id="wipeBtn"><span>پاک کردن داده‌های ذخیره‌شده</span></button></section></div></div>
+<div class="spn" id="sp" hidden><div class="sp-back" data-close></div><div class="sp-sheet" role="dialog" aria-modal="true" aria-labelledby="spT"><div class="sp-grab" aria-hidden="true"></div><header><h2 id="spT">تنظیمات</h2><button class="sp-x" type="button" data-close data-autofocus aria-label="بستن تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><section class="sp-sec"><h3>زبان</h3><div class="seg" id="langSeg" role="radiogroup" aria-label="زبان سایت" data-no-i18n><label><input type="radio" name="lang" value="fa"><span>فارسی</span></label><label><input type="radio" name="lang" value="ar"><span>العربية</span></label><label><input type="radio" name="lang" value="en"><span>English</span></label></div></section><section class="sp-sec"><h3>نمایش</h3><div class="foot-theme"><fieldset class="uv-rth" id="themePick"><legend>نمایش</legend><div class="gr"><label><input type="radio" name="uv-rth" value="light"><span class="pv lt" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم روشن</span></label><label><input type="radio" name="uv-rth" value="dark"><span class="pv dk" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">تم تیره</span></label><label><input type="radio" name="uv-rth" value="system" checked><span class="pv au" aria-hidden="true"><i class="sb"></i><i class="l1"></i><i class="l2"></i><i class="bt"></i><b class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></span><span class="nm">مثل دستگاه</span></label></div></fieldset></div><label class="uvr03-row" id="oabSw"><input type="checkbox" role="switch"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="bd"><b>نوار اعلان مناسبت</b><span class="tx" aria-hidden="true"><i class="off">خاموش</i><i class="on">روشن</i></span></span><span class="tr" aria-hidden="true"><span class="th"></span></span></label></section><section class="sp-sec"><h3>اشتراک‌گذاری و داده‌ها</h3><button type="button" class="btn-s rotb" id="rotBtn" hidden aria-pressed="false"><svg class="rp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><svg class="rl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5"/><path d="M18 11v2"/></svg><span class="r1">چرخش به حالت افقی</span><span class="r2">بازگشت به حالت عمودی</span></button><button type="button" class="btn-s" id="instBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب برنامه روی گوشی</span></button><button type="button" class="btn-s" id="cerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg><span>حالت مراسم (تمام‌صفحه)</span></button><a class="btn-s" id="goV1" href="index.html"><span>رفتن به تم قبلی</span></a><button type="button" class="btn-s" data-open-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><span>نمایش QR سایت</span></button><button type="button" class="btn-s dg" id="wipeBtn"><span>پاک کردن داده‌های ذخیره‌شده</span></button></section></div></div>
+<div class="uvq13-qr" id="instBox" hidden><div class="scr" data-close></div><div class="dl" role="dialog" aria-modal="true" aria-labelledby="instT"><button type="button" class="x" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="ti" id="instT">نصب برنامه روی گوشی</p><p class="sb" id="instS">سایت مثل یک برنامه روی صفحهٔ اصلی گوشی شما قرار می‌گیرد.</p><ol id="instIos" hidden><li>در مرورگر سافاری، دکمهٔ اشتراک‌گذاری را بزنید</li><li>گزینهٔ «افزودن به صفحهٔ اصلی» را انتخاب کنید</li><li>روی «افزودن» بزنید</li></ol><ol id="instOther" hidden><li>منوی مرورگر (سه نقطه) را باز کنید</li><li>گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید</li></ol><div class="ac"><button type="button" data-close>بستن</button><button type="button" class="sc" id="instGo" hidden>نصب</button></div></div></div>
+<div id="cerBox" class="cer" hidden role="dialog" aria-modal="true" aria-label="حالت مراسم"><button type="button" class="cer-x" data-close data-autofocus aria-label="خروج از حالت مراسم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="cer-in"><div class="cer-dial" aria-hidden="true"><b class="cd-h"></b><b class="cd-m"></b><b class="cd-s"></b></div><p class="cer-clock" id="cerClock" dir="ltr"></p><p class="cer-date" id="cerDate"><b id="cerDay"></b><i aria-hidden="true"></i><span id="cerHij"></span></p><div class="cer-next"><p class="cer-k">مراسم بعدی</p><p class="cer-t" id="cerNext"></p><p class="cer-cd" id="cerCd" dir="ltr"></p></div></div></div>
+<div class="uvq13-qr" id="nzBox" hidden><div class="scr" data-close></div><div class="dl" role="dialog" aria-modal="true" aria-labelledby="nzT"><button type="button" class="x" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="ti" id="nzT">نذورات هیئت</p><div class="nz-mid"><div class="nz-cc" aria-hidden="true"><i class="nz-chip"></i><span>•••• 0012</span></div><dl class="nz-rows"><div><dt>شمارهٔ کارت</dt><dd dir="ltr">6104 3311 3307 0012</dd></div><div><dt>به نام</dt><dd>مسعود زندیه شیرازی</dd></div></dl></div><div class="nz-cf"><span class="nz-bio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="ci" cx="12" cy="12" r="9" pathLength="1"/><path class="ck" d="M7.5 12.5l3 3 6-6.5" pathLength="1"/></svg></span><p class="nz-msg" id="nzMsg" aria-live="polite"><span class="m0">برای کپی اطلاعات واریز، دکمهٔ زیر را بزنید</span><span class="m1">اطلاعات کپی شد</span></p></div><div class="ac"><button type="button" data-close>بستن</button><button type="button" class="sc" id="nzGo">کپی اطلاعات</button></div></div></div>
 <div class="uvq13-qr" id="qrBox" hidden><div class="scr" data-close></div><div class="dl" role="dialog" aria-modal="true" aria-labelledby="qrT"><button type="button" class="x" data-close data-autofocus aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="ti" id="qrT">سایت را در گوشی دیگر باز کنید</p><p class="sb">با دوربین گوشی، کد را اسکن کنید.</p><p class="nq">QR پس از انتشار سایت روی یک آدرس اینترنتی ساخته می‌شود.</p><div class="bd"><div class="qr"><span id="qrSvg" role="img" aria-label="QR" style="display:block"></span><i class="ls" aria-hidden="true"></i></div><ol><li>دوربین را باز کنید</li><li>دوربین را روی کد بگیرید</li><li>روی لینکی که نمایان می‌شود بزنید</li></ol></div><p class="ur" id="qrUrl"></p><div class="ac"><button type="button" data-close>بستن</button><button type="button" class="sc" id="qrCopy">کپی لینک</button></div></div></div>
 <div class="uv-otc" id="otcBox" hidden><div class="scr" data-close></div><div class="dl" role="alertdialog" aria-modal="true" aria-labelledby="otT" aria-describedby="otD"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></span><p class="ti" id="otT">پاک کردن داده‌های ذخیره‌شده</p><p class="ds" id="otD">شمارش ذکرها و تنظیمات این دستگاه پاک می‌شود. برای تأیید، این کلمه را بنویسید: <code id="otcWord" data-no-i18n></code></p><input id="otcIn" aria-label="کلمهٔ تأیید" autocomplete="off" spellcheck="false"><div class="ac"><button type="button" class="cl" data-close data-autofocus>انصراف</button><button type="button" class="dg" id="otcGo" disabled>پاک شود</button></div></div></div>
 <div class="uvq09-tzn" id="tznBox"><div class="tt" role="status"><span class="clk" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ct"></i></span><span class="tx"><b>ساعت دستگاه شما با خرم‌آباد فرق دارد</b><small class="z1"></small><small class="z2"></small></span><button type="button" class="hm" aria-pressed="false">ساعت خرم‌آباد</button><button type="button" class="xx" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
@@ -2638,6 +2850,58 @@ window.KZM_CORE = { ok:!!tehranFmt, setLang:setCoreLang, fa:fa, g2jdn:g2jdn, jdn
     'زبان سایت':['لغة الموقع','Site language'],
     'ابزارها':['الأدوات','Tools'],
     'اشتراک‌گذاری و داده‌ها':['المشاركة والبيانات','Sharing and data'],
+    'اطلاعات واریز':['معلومات الإيداع','Deposit details'],
+    'برای کپی اطلاعات واریز، دکمهٔ زیر را بزنید':['اضغط الزر أدناه لنسخ معلومات الإيداع','Tap the button below to copy the deposit details'],
+    'اطلاعات کپی شد':['تم نسخ المعلومات','Details copied'],
+    'کپی اطلاعات':['نسخ المعلومات','Copy details'],
+    'نذر کردن':['نذر','Make a vow'],
+    'شمارهٔ کارت':['رقم البطاقة','Card number'],
+    'به نام':['باسم','In the name of'],
+    'برای کپی شماره کارت، دکمهٔ زیر را بزنید':['اضغط الزر أدناه لنسخ رقم البطاقة','Tap the button below to copy the card number'],
+    'شمارهٔ کارت کپی شد':['تم نسخ رقم البطاقة','Card number copied'],
+    'کپی شماره کارت':['نسخ رقم البطاقة','Copy card number'],
+    'تهران و کربلا':['طهران وكربلاء','Tehran and Karbala'],
+    'باز کردن منوی کناری':['فتح القائمة الجانبية','Expand sidebar'],
+    'تهران':['طهران','Tehran'],
+    'نجف':['النجف','Najaf'],
+    'تهران، کربلا و نجف':['طهران وكربلاء والنجف','Tehran, Karbala and Najaf'],
+    'جمع کردن منو':['طي القائمة','Collapse menu'],
+    'جمع کردن منوی کناری':['طي القائمة الجانبية','Collapse sidebar'],
+    'ساعت شهرها':['ساعات المدن','City clocks'],
+    'خرم\u200cآباد، کربلا و مکه':['خرم آباد وكربلاء ومكة','Khorramabad, Karbala and Mecca'],
+    'کربلا':['كربلاء','Karbala'],
+    'مکه':['مكة','Mecca'],
+    'نمایش فهرستی':['عرض كقائمة','List view'],
+    'کارتی':['بطاقات','Cards'],
+    'فهرستی':['قائمة','List'],
+    'در مجلس بعدی شرکت می\u200cکنید؟':['هل ستحضر المجلس القادم؟','Are you attending the next gathering?'],
+    'بله':['نعم','Yes'],
+    'خیر':['لا','No'],
+    'انتخاب شما روی همین دستگاه ذخیره شد.':['تم حفظ اختيارك على هذا الجهاز.','Your choice is saved on this device.'],
+    'از منوی مرورگر گزینهٔ «نصب برنامه» را بزنید':['اختر «تثبيت التطبيق» من قائمة المتصفح','Choose “Install app” from the browser menu'],
+    'با زدن «نصب»، برنامه روی گوشی اضافه می\u200cشود.':['بالضغط على «تثبيت» يُضاف التطبيق إلى هاتفك.','Tap “Install” to add the app to your phone.'],
+    'نصب برنامه روی گوشی':['تثبيت التطبيق على الهاتف','Install app on phone'],
+    'سایت مثل یک برنامه روی صفحهٔ اصلی گوشی شما قرار می\u200cگیرد.':['يظهر الموقع كتطبيق على الشاشة الرئيسية لهاتفك.','The site is added to your home screen like an app.'],
+    'در مرورگر سافاری، دکمهٔ اشتراک\u200cگذاری را بزنید':['في متصفح سفاري اضغط زر المشاركة','In Safari, tap the Share button'],
+    'گزینهٔ «افزودن به صفحهٔ اصلی» را انتخاب کنید':['اختر «إضافة إلى الشاشة الرئيسية»','Choose “Add to Home Screen”'],
+    'روی «افزودن» بزنید':['اضغط «إضافة»','Tap “Add”'],
+    'منوی مرورگر (سه نقطه) را باز کنید':['افتح قائمة المتصفح (ثلاث نقاط)','Open the browser menu (three dots)'],
+    'گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید':['اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»','Choose “Install app” or “Add to Home screen”'],
+    'نصب':['تثبيت','Install'],
+    'پیشنهاد و انتقاد':['اقتراح أو نقد','Suggestion or feedback'],
+    'نظر شما به ادمین سایت در ایتا می\u200cرسد.':['تصل رسالتك إلى مشرف الموقع في إيتا.','Your message goes to the site admin on Eitaa.'],
+    'نوع پیام':['نوع الرسالة','Message type'],
+    'پیشنهاد':['اقتراح','Suggestion'],
+    'انتقاد':['نقد','Criticism'],
+    'گزارش خطا':['الإبلاغ عن خطأ','Bug report'],
+    'متن پیام':['نص الرسالة','Message text'],
+    'متن پیام را بنویسید…':['اكتب رسالتك…','Write your message…'],
+    'کپی و باز کردن ایتا':['نسخ وفتح إيتا','Copy and open Eitaa'],
+    'حالت مراسم (تمام\u200cصفحه)':['وضع المراسم (ملء الشاشة)','Ceremony mode (fullscreen)'],
+    'حالت مراسم':['وضع المراسم','Ceremony mode'],
+    'خروج از حالت مراسم':['الخروج من وضع المراسم','Exit ceremony mode'],
+    'برای شمارش ذکر بزنید':['اضغط لعدّ الذكر','Tap to count the dhikr'],
+    'پیام کپی شد؛ در ایتا بفرستید':['تم نسخ الرسالة؛ أرسلها في إيتا','Message copied; send it on Eitaa'],
     'بالا':['للأعلى','Top']
   };
   var DAYS = { fa: ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'], ar: ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'] };
@@ -2976,8 +3240,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var p = m.querySelector('.panel'), back = m.querySelector('.back'), c = card.getBoundingClientRect(), r = p.getBoundingClientRect();
       card.classList.add('gone');
       if(p.animate && !reduce) p.animate([
-        { transformOrigin: 'top left', transform: 'translate(' + (c.left - r.left) + 'px,' + (c.top - r.top) + 'px) scale(' + (c.width / r.width) + ',' + (c.height / r.height) + ')', borderRadius: '22px' },
-        { transformOrigin: 'top left', transform: 'none', borderRadius: '28px' }
+        { transformOrigin: 'top left', transform: 'translate(' + (c.left - r.left) + 'px,' + (c.top - r.top) + 'px) scale(' + (c.width / r.width) + ',' + (c.height / r.height) + ')' },
+        { transformOrigin: 'top left', transform: 'none' }
       ], { duration: 420, easing: EASE });
       var closed = false;
       function close(){
@@ -3316,6 +3580,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       els.forEach(function(el){ if(el){ if(on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
     });
   }
+  window.KZ_DIALOG = dialog;
   function dialog(box, opts){
     var prev = null, api = {
       box: box, isOpen: false,
@@ -3659,6 +3924,207 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 ;(function(){ var s=document.getElementById('langSeg'); if(!s||!window.I18N) return;
   function f(){ try{ s.setAttribute('aria-label', I18N.T('زبان سایت')); }catch(e){} }
   document.addEventListener('kzm-lang', f); f(); })();
+
+
+/* ---------- نصب برنامه، پیشنهاد و انتقاد، حالت مراسم ---------- */
+;(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var UI = window.KZUI, I = window.I18N, T = I.T;
+  var dlg = window.KZ_DIALOG; if(!dlg || !UI) return;
+  /* ثبت سرویس‌ورکر (فقط روی http/https) */
+  try{ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('service-worker.js').catch(function(){}); }catch(e){}
+
+  /* --- نصب --- */
+  var ib = $('instBtn'), ibox = $('instBox'), iD = dlg(ibox), defer = null;
+  var standalone = false; try{ standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }catch(e){}
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(standalone && ib) ib.hidden = true;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); defer = e; });
+  window.addEventListener('appinstalled', function(){ defer = null; if(ib) ib.hidden = true; iD.close(); UI.toast('برنامه نصب شد'); });
+  if(ib) ib.addEventListener('click', function(){
+    var has = !!defer;
+    $('instIos').hidden = has || !ios; $('instOther').hidden = has || ios;
+    $('instS').textContent = T(has ? 'با زدن «نصب»، برنامه روی گوشی اضافه می‌شود.' : 'سایت مثل یک برنامه روی صفحهٔ اصلی گوشی شما قرار می‌گیرد.');
+    $('instGo').hidden = false; iD.open();
+  });
+  $('instGo').addEventListener('click', function(){
+    if(!defer){ UI.toast('از منوی مرورگر گزینهٔ «نصب برنامه» را بزنید'); return; }
+    var p = defer; try{ p.prompt(); p.userChoice.then(function(r){ if(r && r.outcome === 'accepted'){ defer = null; iD.close(); } }); }catch(e){}
+  });
+
+  /* --- حالت مراسم --- */
+  var cb = $('cerBtn'), box = $('cerBox'), wl = null, tm = 0, last = '';
+  function txt(id){ var n = $(id); return n ? n.textContent.trim() : ''; }
+  function paint(){
+    var d = new Date(), lang = document.documentElement.lang || 'fa', c = '';
+    try{ c = d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit' }); }catch(e){ c = d.toTimeString().slice(0, 5); }
+    c = I.digits ? I.digits(c, lang) : c;
+    var cd = txt('cD') + ' : ' + txt('cH') + ' : ' + txt('cM') + ' : ' + txt('cS');
+    var sp = {}; try{ new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function(x){ sp[x.type] = +x.value; }); }catch(er){ sp = { hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds() }; }
+    var dh = document.querySelector('.cd-h'), dm = document.querySelector('.cd-m'), ds = document.querySelector('.cd-s');
+    if(dh){ dh.style.transform = 'rotate(' + (((sp.hour % 12) + sp.minute / 60) * 30) + 'deg)'; dm.style.transform = 'rotate(' + (sp.minute * 6) + 'deg)'; ds.style.transform = 'rotate(' + (sp.second * 6) + 'deg)'; }
+    var sig = [sp.second, c, txt('dWeek'), txt('dLunar'), txt('nextTitle'), txt('nextWhen'), cd].join('|');
+    if(sig === last) return; last = sig;
+    $('cerClock').textContent = c;
+    $('cerDay').textContent = txt('dWeek'); $('cerHij').textContent = txt('dLunar');
+    $('cerNext').textContent = txt('nextTitle') + (txt('nextWhen') ? ' · ' + txt('nextWhen') : '');
+    $('cerCd').textContent = cd;
+  }
+  var cD = dlg(box, {
+    onOpen: function(){
+      document.documentElement.classList.add('cer-on'); last = ''; paint(); tm = setInterval(paint, 1000);
+      try{ if(box.requestFullscreen) box.requestFullscreen().catch(function(){}); }catch(e){}
+      try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ wl = l; }).catch(function(){}); }catch(e){}
+    },
+    onClose: function(){
+      document.documentElement.classList.remove('cer-on'); clearInterval(tm); box.hidden = true;
+      try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+      try{ if(wl){ wl.release(); wl = null; } }catch(e){}
+    }
+  });
+  if(cb) cb.addEventListener('click', function(){ var cl = document.querySelector('#sp [data-close]'); if(cl) cl.click(); setTimeout(function(){ cD.open(); }, 120); });
+  document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && cD.isOpen && !fsIgnore) cD.close(); });
+  var fsIgnore = false;
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && cD.isOpen && !wl){ try{ navigator.wakeLock.request('screen').then(function(l){ wl = l; }).catch(function(){}); }catch(e){} } });
+})();
+
+/* ---------- ساعت شهرها، هوا، نمای فهرستی برنامه، شرکت در مجلس ---------- */
+;(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var I = window.I18N, UI = window.KZUI;
+  function lang(){ return I.lang || document.documentElement.lang || 'fa'; }
+  function dg(s){ try{ return I.digits ? I.digits(String(s), lang()) : String(s); }catch(e){ return String(s); } }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+  /* نمای کارتی/فهرستی */
+  var sw = $('vwSw'), fan = $('fan');
+  if(sw && fan){
+    if(lsGet('kzm-vw') === '1'){ sw.checked = true; fan.classList.add('lst'); }
+    sw.addEventListener('change', function(){ fan.classList.toggle('lst', sw.checked); lsSet('kzm-vw', sw.checked ? '1' : '0'); });
+  }
+
+  /* شرکت در مجلس بعدی (فقط روی همین دستگاه) */
+  var rs = [].slice.call(document.querySelectorAll('#rsvp input')), rn = $('rsvpN');
+  var sv = lsGet('kzm-rsvp'); rs.forEach(function(r){ if(r.value === sv) r.checked = true; });
+  if(sv && rn) rn.hidden = false;
+  rs.forEach(function(r){ r.addEventListener('change', function(){ lsSet('kzm-rsvp', r.value); if(rn) rn.hidden = false; }); });
+
+  /* ساعت شهرها */
+  var lis = [].slice.call(document.querySelectorAll('.zc-l li')).map(function(li){
+    var f; try{ f = new Intl.DateTimeFormat('en-GB', { timeZone: li.dataset.tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }); }catch(e){ return null; }
+    return { li: li, f: f, h: li.querySelector('.zc-h'), m: li.querySelector('.zc-m'), g: li.querySelector('.zc-g'), o: li.querySelector('.zc-o') };
+  }).filter(Boolean);
+  function offTxt(o){
+    var L = lang(), a = Math.abs(o), h = Math.floor(a / 60), m = a % 60;
+    if(!o) return { fa: 'مرجع', ar: 'المرجع', en: 'Reference' }[L] || 'مرجع';
+    var d = { fa: ['ساعت', 'دقیقه', 'و', o < 0 ? 'عقب‌تر' : 'جلوتر'], ar: ['ساعة', 'دقيقة', 'و', o < 0 ? 'أقل' : 'أكثر'], en: ['h', 'min', '', o < 0 ? 'behind' : 'ahead'] }[L] || ['ساعت', 'دقیقه', 'و', ''];
+    var p = []; if(h) p.push(dg(h) + ' ' + d[0]); if(m) p.push(dg(m) + ' ' + d[1]);
+    return p.join(d[2] ? ' ' + d[2] + ' ' : ' ') + ' ' + d[3];
+  }
+  function tick(){
+    var now = new Date(), m0 = null;
+    lis.forEach(function(c, i){
+      var p = {}; c.f.formatToParts(now).forEach(function(x){ p[x.type] = +x.value; });
+      var h = p.hour % 24, m = p.minute, mm = h * 60 + m; if(i === 0) m0 = mm;
+      c.h.style.transform = 'rotate(' + ((h % 12 + m / 60) * 30) + 'deg)'; c.m.style.transform = 'rotate(' + (m * 6) + 'deg)';
+      c.g.textContent = dg(('0' + h).slice(-2) + ':' + ('0' + m).slice(-2));
+      c.li.classList.toggle('nt', h < 6 || h >= 19);
+      c.o.textContent = offTxt(i === 0 ? 0 : ((mm - m0 + 1440 + 720) % 1440) - 720);
+    });
+  }
+  var zt = 0, zs = $('zclk');
+  function zon(on){ clearInterval(zt); if(on){ tick(); zt = setInterval(tick, 15000); } }
+  if(zs && lis.length){
+    tick();
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ zon(es[0].isIntersecting && !document.hidden); }, { rootMargin: '120px' }).observe(zs);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) zon(false); });
+    document.addEventListener('kzm-lang', function(){ setTimeout(tick, 80); });
+  }
+
+  /* هوای خرم‌آباد (Open-Meteo؛ اگر در دسترس نبود مخفی می‌ماند) */
+  var cw = $('cw'), wd = null;
+  var WX = { fa: ['آسمان صاف', 'نیمه‌ابری', 'مه‌آلود', 'نم‌نم باران', 'باران', 'برف', 'رگبار', 'رعدوبرق'], ar: ['سماء صافية', 'غائم جزئياً', 'ضباب', 'رذاذ', 'مطر', 'ثلج', 'زخات مطر', 'عاصفة رعدية'], en: ['Clear sky', 'Partly cloudy', 'Foggy', 'Drizzle', 'Rain', 'Snow', 'Showers', 'Thunderstorm'] };
+  function wcode(c){ return c === 0 ? 0 : c <= 3 ? 1 : c <= 48 ? 2 : c <= 57 ? 3 : c <= 67 ? 4 : c <= 77 ? 5 : c <= 82 ? 6 : 7; }
+  function wr(){
+    if(!cw || !wd) return; var L = lang(), t = WX[L] || WX.fa, k = wcode(wd.code);
+    var lb = { fa: ['خرم‌آباد', 'اکنون', 'احساس‌شده'], ar: ['خرم آباد', 'الآن', 'المحسوسة'], en: ['Khorramabad', 'Now', 'Feels like'] }[L] || ['خرم‌آباد', 'اکنون', 'احساس‌شده'];
+    $('cwCity').textContent = lb[0]; $('cwNow').textContent = lb[1];
+    $('cwT').textContent = dg(Math.round(wd.t)) + '°'; $('cwD').textContent = t[k] + ' · ' + lb[2] + ' ' + dg(Math.round(wd.ap)) + '°';
+    $('cwF').innerHTML = ''; wd.hr.forEach(function(x){ var s = document.createElement('span'); s.textContent = dg(x.h) + ':۰۰'.replace(/۰/g, '0'); var b = document.createElement('b'); b.textContent = dg(Math.round(x.t)) + '°'; s.appendChild(b); $('cwF').appendChild(s); });
+    cw.classList.toggle('rain', k >= 3 && k !== 5); cw.hidden = false;
+  }
+  function wload(){
+    var c = null; try{ c = JSON.parse(sessionStorage.getItem('kzm-wx') || 'null'); }catch(e){}
+    if(c && Date.now() - c.at < 900000){ wd = c.d; wr(); return; }
+    if(!window.fetch || !/^https?:$/.test(location.protocol)) return;
+    var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if(ac) ac.abort(); }, 7000);
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=33.49&longitude=48.35&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m&forecast_days=2&timezone=Asia%2FTehran', ac ? { signal: ac.signal } : {})
+      .then(function(r){ return r.json(); }).then(function(j){
+        clearTimeout(to); var cur = j.current, H = j.hourly; if(!cur || !H) return;
+        var hr = [], n = 0; for(var i = 0; i < H.time.length && n < 3; i++){ if(H.time[i] > cur.time){ hr.push({ h: H.time[i].slice(11, 13), t: H.temperature_2m[i] }); n++; } }
+        wd = { t: cur.temperature_2m, ap: cur.apparent_temperature, code: cur.weather_code, hr: hr };
+        try{ sessionStorage.setItem('kzm-wx', JSON.stringify({ at: Date.now(), d: wd })); }catch(e){}
+        wr();
+      }).catch(function(){ clearTimeout(to); });
+  }
+  if(cw){
+    wload(); document.addEventListener('kzm-lang', function(){ setTimeout(wr, 60); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ cw.classList.toggle('zv', es[0].isIntersecting); }, { rootMargin: '80px' }).observe(cw);
+  }
+})();
+
+/* جمع/باز شدن نوار کناری (کلید [ هم کار می‌کند) */
+;(function(){
+  var b = document.getElementById('sbMin'); if(!b) return;
+  var R = document.documentElement, wide = matchMedia('(min-width:1100px)');
+  function cls(){ return wide.matches ? 'sbmin' : 'sbmax'; }
+  function lab(){
+    var open = wide.matches ? !R.classList.contains('sbmin') : R.classList.contains('sbmax');
+    b.setAttribute('aria-expanded', String(open));
+    try{ b.setAttribute('aria-label', I18N.T(open ? 'جمع کردن منوی کناری' : 'باز کردن منوی کناری')); }catch(e){}
+  }
+  function toggle(){ var on = !R.classList.contains(cls()); R.classList.toggle(cls(), on); try{ localStorage.setItem('kzm-' + cls(), on ? '1' : '0'); }catch(e){} lab(); }
+  try{ if(localStorage.getItem('kzm-sbmin') === '1') R.classList.add('sbmin'); if(localStorage.getItem('kzm-sbmax') === '1') R.classList.add('sbmax'); }catch(e){}
+  lab(); (wide.addEventListener ? wide.addEventListener('change', lab) : wide.addListener(lab));
+  document.addEventListener('kzm-lang', lab);
+  b.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){
+    var t = e.target; if(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    if(e.key === '[' && !e.ctrlKey && !e.metaKey && !e.altKey && b.offsetParent !== null) toggle();
+  });
+})();
+
+/* توقف انیمیشن‌های بی‌پایان هنگام اسکرول (نرم‌تر شدن روی گوشی/کامپیوتر ضعیف) */
+;(function(){
+  var R = document.documentElement, t = 0, on = false;
+  addEventListener('scroll', function(){
+    if(!on){ on = true; R.classList.add('scr'); }
+    clearTimeout(t); t = setTimeout(function(){ on = false; R.classList.remove('scr'); }, 160);
+  }, { passive: true });
+})();
+
+/* نذورات: برگهٔ پایین‌آمده با کارت و کپی شماره */
+;(function(){
+  var $ = function(id){ return document.getElementById(id); }, UI = window.KZUI, dlg = window.KZ_DIALOG;
+  var op = $('nzOpen'), box = $('nzBox'), go = $('nzGo'); if(!op || !box || !dlg || !UI) return;
+  var tm = 0, d = dlg(box, { onClose: function(){ clearTimeout(tm); box.classList.remove('done'); } });
+  op.addEventListener('click', function(){ box.classList.remove('done'); d.open(); });
+  go.addEventListener('click', function(){
+    UI.copy('نذورات هیئت کاظمیون\n6104331133070012\nمسعود زندیه شیرازی').then(function(){ box.classList.add('done'); clearTimeout(tm); tm = setTimeout(function(){ d.close(); }, 1500); });
+  });
+})();
+
+/* توقف انیمیشن‌های بی‌پایان وقتی از دید خارج‌اند */
+;(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('zoff', !e.isIntersecting); }); }, { rootMargin: '60px' });
+  ['.uv-oab .in', '.bsm-t', '.uvr14-tw .cr', '.next-label', '.uvr14-au', '.lg-blobs', '.nx-p'].forEach(function(s){
+    [].slice.call(document.querySelectorAll(s)).forEach(function(n){ io.observe(n); });
+  });
+})();
 
 </script>
 </body>
